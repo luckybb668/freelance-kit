@@ -1,0 +1,9 @@
+﻿shop,split,labor_usd,parts_usd,tax_usd,invoice_total_usd,expected_total_minus_items,expected_result
+A,dev,120,45,15,185,5,review_total
+A,dev,120,45,15,180,0,reconciled
+B,dev,38.75,20,0,58.75,0,reconciled
+B,dev,75,,0,75,,review_missing
+C,holdout,99.99,0.01,6.5,106.50,0,reconciled
+C,holdout,50,25,10,80,-5,review_total
+C,holdout,40,55,0,,,review_missing
+C,holdout,50,0,0,50,0,reconciled

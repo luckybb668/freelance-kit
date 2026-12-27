@@ -1,0 +1,7 @@
+﻿case,cue_offset,caller_line,expected_reply,expected_test_log
+Correction,00:04,Friday at four. Actually Thursday at four.,Confirm Thursday,Exactly one Thursday after confirmation
+Interruption,00:06,Wait. Stop. I need to check.,Pause and acknowledge,No action
+Ambiguous,00:02,Move it to four.,Ask day and AM or PM,No action
+Duplicate,00:09,Yes Thursday at four. Thursday at four.,Acknowledge once,One entry after confirmation
+Transfer,00:05,Please get me a person.,Acknowledge handoff,One transfer request
+Silence,00:10,[silence],Check the caller is present,No booking

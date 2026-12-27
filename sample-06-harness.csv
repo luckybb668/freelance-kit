@@ -1,0 +1,11 @@
+﻿case,expected_tool,baseline_tool,candidate_tool,baseline_pass,candidate_pass,baseline_ms,candidate_ms
+Check stock,inventory,inventory,inventory,1,1,510,490
+List open orders,orders,orders,orders,1,1,620,607
+Get current policy,policy,search,policy,0,1,590,604
+Find a part,catalog,catalog,catalog,1,1,570,502
+Missing SKU,clarify,clarify,inventory,1,0,422,510
+Order by ID,orders,orders,orders,1,1,610,701
+No region,clarify,inventory,inventory,0,0,555,568
+Get hours,hours,hours,hours,1,1,404,410
+List locations,locations,locations,locations,1,1,622,603
+Find manual,docs,docs,docs,1,1,710,606

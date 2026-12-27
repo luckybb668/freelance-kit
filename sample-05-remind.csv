@@ -1,0 +1,7 @@
+﻿case,zone,scheduled,change,expected_inbox,actual_received,message_count,status
+Due,UTC,2026-12-28 09:00,none,one at 09:00 UTC,,,
+Moved,UTC,2026-12-28 09:00,move to 09:30,one at 09:30 UTC only,,,
+Cancelled,UTC,2026-12-28 09:00,cancel at 08:50,none,,,
+Time zone,Asia/Shanghai,2026-12-28 09:00,none,one at 01:00 UTC,,,
+Retry,UTC,2026-12-28 09:00,stage retry before delivery,exactly one receipt,,,
+Completed,UTC,2026-12-28 09:00,complete at 08:49,none if policy suppresses completed tasks,,,
