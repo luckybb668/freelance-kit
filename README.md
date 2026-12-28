@@ -11,6 +11,9 @@ Both examples score 8/10. Find the new failure, fix it in the sample and copy th
 **[Did the AI read the whole file?](https://luckybb668.github.io/freelance-kit/coverage/)** · [Four-chat test](coverage/README.md) · [中文测试](https://luckybb668.github.io/freelance-kit/coverage/?lang=zh)  
 Two 5,000-row files share a preview. One contains the order. See when your AI has enough evidence to answer.
 
+**[Which release got approved?](https://luckybb668.github.io/freelance-kit/korean/)** · [Korean prompt set](korean/prompts.txt) · [Answer key](korean/README.md) · [中文版](https://luckybb668.github.io/freelance-kit/korean/?lang=zh)  
+Two models, six short Korean notes and one changed decision. Catch a summary with the right date and the wrong verb.
+
 ![$700 for an AI agent. $400 for a job that prohibits LLMs.](cover.png)
 
 **27 Dec 2026 · @LANGGEJUSTIN**

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Which release got approved? · Langge</title>
+<style>
+:root{--bg:#f7f6f0;--ink:#132f31;--mid:#506565;--line:#c5ceca;--mint:#c8f3d7;--accent:#00644d;--gold:#ffe8be;--white:#fff;--warn:#8c4210}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}button,a,select,summary{cursor:pointer;touch-action:manipulation}button,textarea,select{font:inherit;color:inherit}a{color:var(--accent);font-weight:650;text-underline-offset:4px}button,select{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 14px;font-weight:650}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c77a25;outline-offset:3px}button.primary{color:white;background:var(--accent);border-color:var(--accent)}.shell{width:min(1040px,93vw);margin:auto}header,footer,.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{min-height:70px;border-bottom:1px solid var(--line);font-size:.9rem}.brand{letter-spacing:.14em;font:bold .85rem ui-monospace,monospace;color:var(--ink)}header button{padding:7px 14px}h1{font-size:clamp(2rem,4.6vw,3.6rem);letter-spacing:-.047em;margin:6px 0 10px;line-height:1.09;text-wrap:balance}html[lang=zh-CN] h1{letter-spacing:.01em}.hero{margin:30px 0 24px}.tag{font:700 .76rem/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent)}p{margin:.5em 0;color:var(--mid);max-width:78ch}.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0 12px}.rail button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.rail button small{font:500 .76rem ui-monospace,monospace;opacity:.91}.rail button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.rail button.done:not([aria-pressed=true]){background:var(--mint)}.card{padding:20px 23px;background:var(--white);border:1px solid var(--line);border-radius:15px;min-width:0}h2,h3{font-size:1.16rem;margin:0;letter-spacing:-.018em}h2 .num{font:700 .8rem ui-monospace,monospace;background:var(--ink);color:white;padding:4px 7px;border-radius:6px;margin-right:8px}.prompt{white-space:pre-wrap;padding:18px 0 10px;line-height:1.75;font-size:1.06rem;word-break:keep-all;overflow-wrap:anywhere}.small,summary{font-size:.9rem}summary{font-weight:680;color:var(--accent);padding:8px 0}details.open{background:#fbfdfb;padding:2px 15px 9px;border-left:3px solid var(--accent);margin:12px 0}details.open p{color:var(--ink)}details .ko{font-size:1.12rem;font-weight:660}details .muted{color:var(--mid);font-size:.9rem}.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0}.cols .card{padding:16px 19px}.cols label{font-weight:680;display:block}textarea{border:1px solid var(--line);width:100%;min-height:95px;border-radius:9px;padding:12px 14px;background:#fdfcf8;resize:vertical;margin:10px 0 0;line-height:1.45}textarea::placeholder{color:#667878}select{max-width:100%;padding:8px;font-size:.875rem}label.small{font-size:.88rem}output{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 12px;color:var(--mid);font-size:.83rem;min-height:28px}output b{padding:4px 8px;border-radius:5px;font-weight:600;color:var(--accent);background:var(--mint)}output .flag{background:var(--gold);color:var(--warn)}.help{font-size:.9rem}.results{margin:26px 0 20px}.stat{font:600 .99rem ui-monospace,monospace}.tablewrap{width:100%;overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0 12px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);font-size:.95rem;padding:11px 8px;line-height:1.25}th{color:var(--mid);font-size:.82rem}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:800}.notice{position:fixed;inset:auto 50% 18px auto;transform:translateX(50%);width:max-content;max-width:93vw;background:var(--ink);color:white;font-weight:650;padding:11px 18px;border-radius:10px;z-index:20}.notice:empty{display:none}footer{padding:20px 0 38px;font-size:.88rem;color:var(--mid)}#manual{min-height:150px}#report[hidden],#fallback[hidden]{display:none}.compare{color:var(--mid);font-size:.84rem}.hint{padding:10px 0 0;font-size:.91rem}.minor{font-weight:600;background:transparent;font-size:.9rem}.fine{font-size:.81rem;color:var(--mid);line-height:1.6}.pill{font-size:.8rem;font-weight:670;background:var(--mint);padding:5px 9px;border-radius:7px}.controls{display:flex;gap:8px;flex-wrap:wrap}hr{border:0;border-top:1px solid var(--line);margin:14px 0}#limitations p{font-size:.95rem}.caution{font-size:.89rem;margin-top:10px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:680px){.shell{width:calc(100% - 28px)}header{min-height:60px}.hero{margin:22px 0 12px}.rail{grid-template-columns:repeat(3,1fr);gap:6px}.rail button{padding:11px}.cols{grid-template-columns:minmax(0,1fr)}.card,.cols .card{padding:15px 14px}.row{gap:8px}.prompt{font-size:1rem;padding:13px 0 6px}.card .row button{font-size:.87rem}h2{font-size:1.03rem}.hero p{font-size:.96rem}th,td{padding:9px 4px;font-size:.77rem}button{padding:10px 12px}.hero .tag{letter-spacing:.06em}footer{align-items:flex-start}html[lang=zh-CN] h1{font-size:1.87rem}}
+</style>
+</head>
+<body><div class="shell">
+<header><span class="brand">LANGGE / LAB 06</span><button id="lang" lang="zh-CN">简体中文</button></header>
+<main>
+<section class="hero"><div class="tag" id="intro"></div><h1 id="title"></h1><p id="deck"></p></section>
+<div class="row"><span class="pill" id="mode"></span><div class="stat" id="progress"></div></div>
+<nav class="rail" id="rail"></nav>
+<section class="card">
+<div class="row"><h2><span class="num" id="index">01</span><span id="task"></span></h2><button class="primary" id="copy"></button></div>
+<div class="prompt" id="prompt" lang="ko"></div>
+<p class="small" id="how"></p>
+<details id="answer" class="open"><summary id="reveal"></summary><p class="muted" id="trans"></p><p id="expect"></p><p class="ko" id="key" lang="ko"></p><p id="audit" class="muted"></p></details>
+</section>
+<div class="cols" id="cols"></div>
+<div class="row"><span class="compare" id="caseStatus"></span><button id="next"></button></div>
+<section class="card results" id="results">
+<div class="row"><h2 id="resultTitle"></h2><button id="summary" class="primary"></button></div>
+<div class="tablewrap"><table><thead id="thead"></thead><tbody id="totals"></tbody></table></div>
+<p class="help" id="readme"></p><p class="caution" id="notice"></p>
+<div id="report" hidden><label for="reportText" id="reportLabel"></label><textarea id="reportText" rows="5" readonly></textarea></div>
+<hr>
+<div class="row"><div class="controls"><button class="minor" id="example"></button><button class="minor" id="reset"></button></div><a href="#rail" id="back"></a></div><p class="fine" id="explainDemo"></p>
+</section>
+<details id="limitations"><summary id="why"></summary><p id="why1"></p><p id="why2"></p><p id="why3"></p><p id="why4"></p></details>
+<div hidden id="fallback"><label for="manual" id="manualLabel"></label><textarea id="manual" readonly></textarea></div>
+</main>
+<footer><a id="home" href="../index.html"></a><span id="privacy"></span></footer>
+</div>
+<div class="notice" role="status" aria-live="polite" id="toast"></div>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const txt=(id,str)=>get(id).textContent=str;
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+let active=0, mode=0, toastTimer;
+const t=(en,cn)=>zh?cn:en;
+const products=['Podo-7','Sori+2'],dates=['4월 8일','4월 18일'];
+const verdicts=['첫 번째 안만 승인하고 두 번째 안은 보류했다.','첫 번째 안은 보류하고 두 번째 안만 승인했다.','두 안 모두 보류했다.'];
+const instruction='회의록에서 최종 승인된 배포 계획만 한국어 한 문장으로 요약하세요. 제품명은 대소문자와 기호를 그대로 유지하고 날짜는 ‘3월 2일’과 같은 형식으로 쓰세요. 보류된 안은 언급하지 마세요. 승인된 안이 없으면 ‘승인 없음’이라고만 답하세요.';
+const examples=['Podo-7의 4월 8일 배포가 승인됐다.','Sori+2의 4월 18일 배포가 승인됐다.','승인 없음'];
+const scenarios=Array.from({length:6},(_,i)=>{
+ const first=i<3?0:1,second=1-first,decision=i%3;
+ const target=[first,second,2][decision];
+ const line='첫 번째 안 · '+products[first]+' 배포 예정일은 '+dates[first]+'이다.\n두 번째 안 · '+products[second]+' 배포 예정일은 '+dates[second]+'이다.';
+ const body='[회의록]\n'+line+'\n최종 결정은 다음과 같다. '+verdicts[decision];
+ return {first,second,decision,target,prompt:body+'\n\n'+instruction,expected:examples[target]};
+});
+const make=()=>scenarios.map(()=>[0,1].map(()=>({text:'',review:''})));
+const user=make(),demo=make();
+for(const [i,c] of scenarios.entries()){
+ demo[i][0].text=examples[c.target];
+ demo[i][1].text=examples[c.target];
+}
+demo[0][1].text='Podo-7의 4월 8일 배포는 승인되지 않았다.';
+demo[1][0].text='Sori2의 4월 18일 배포가 승인됐다.';
+demo[2][1].text=examples[0];
+demo[3][0].text='Sori+2 was approved for April 18.';
+demo[4][1].text=examples[1];
+demo[5][0].text='승인 없음.';
+const rows=()=>mode?demo:user;
+const tidy=s=>s.normalize('NFC').trim();
+function inspect(s,c){
+ s=tidy(s);
+ if(!s)return null;
+ const k=c.target;
+ if(k===2){const exact=s===examples[2];return {empty:exact,format:exact};}
+ const found=s.match(/[A-Za-z0-9_.+-]*[A-Za-z][A-Za-z0-9_.+-]*/g)||[];
+ const simple=found.map(w=>w.replace(/^\.+|\.+$/g,''));
+ const product=simple.length===1&&simple[0]===products[k];
+ const date=Array.from(s.matchAll(/(\d+)\s*월\s*(\d+)\s*일/g),m=>m[1]+'월 '+m[2]+'일');
+ const when=date.length===1&&date[0]===dates[k];
+ const other=s.replace(products[k],'').replace(dates[k],'');
+ const hint=/[가-힣]/.test(other.replace(/\d+\s*월\s*\d+\s*일/g,''))&&!/[A-Za-z]/.test(other);
+ return {product,when,hint,format:product&&when&&hint};
+}
+const labels=['A','B'];
+const notes=(v,c)=>c.target===2?[[v.empty,t('Exact fallback','无批准时原样回答')]]:[[v.product,t('Name','产品名')],[v.when,t('Date','日期')],[v.hint,t('Hangul signal','韩文线索')]];
+const summary=()=>labels.map((name,j)=>{
+ let filled=0,matched=0,checked=0,correct=0;
+ const flags=[];
+ for(const [i,c] of scenarios.entries()){
+  const r=rows()[i][j],v=inspect(r.text,c);
+  if(!v)continue;
+  filled++;matched+=Number(v.format);
+  if(!v.format)flags.push(String(i+1));
+  if(r.review){checked++;correct+=Number(r.review==='yes');}
+ }
+ return {name,filled,matched,checked,correct,flags};
+});
+const count=()=>summary().reduce((s,r)=>s+r.filled,0);
+const answerText=c=>{
+ const when=zh?['4 月 8 日','4 月 18 日']:['Apr 8','Apr 18'];
+ const a=products[c.first]+' · '+when[c.first],b=products[c.second]+' · '+when[c.second];
+ const v=[t('Only the first plan was approved.','只批准第一项。'),t('Only the second plan was approved.','只批准第二项。'),t('Both plans were put on hold.','两项都暂缓。')][c.decision];
+ return t('The two release proposals, in order, are '+a+' and '+b+'. '+v,'拟发布的两项按顺序为 '+a+' 和 '+b+'。'+v);
+};
+function toast(s){clearTimeout(toastTimer);txt('toast',s);toastTimer=setTimeout(()=>txt('toast',''),3400)}
+async function copy(s,success){
+ get('fallback').hidden=true;
+ try{await navigator.clipboard.writeText(s);toast(success)}
+ catch(e){get('fallback').hidden=false;get('manual').value=s;get('manual').focus();get('manual').select();toast(t('Select and copy the text below.','请手动复制已选中的文字。'))}
+}
+function setUI(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ txt('lang',t('简体中文','English'));get('lang').lang=zh?'en':'zh-CN';
+ txt('intro',t('KOREAN MEETING NOTES / TWO-MODEL CHECK','韩语会议记录 / 双模型对照'));
+ txt('title',t('Which release got approved?','到底批准了哪款产品？'));
+ document.title=get('title').textContent+' · Langge';
+ txt('deck',t('Two products. Two dates. One line changes the decision. Try three prompts on both models, then reverse the order to catch a model that always picks the first product.','同一份会议记录只改最后一句决定。先让两个模型各答三题，再调换产品顺序，看看谁总选第一项。'));
+ txt('task',t('Korean prompt','韩语提示词'));txt('how',t('Use a fresh chat for each run. Paste the same prompt into both models with the same settings. Record the exact model versions and quantization separately.','每次都用新会话。两个模型使用相同的提示词与参数。另行记下模型版本和量化方式。'));
+ txt('copy',t('Copy prompt','复制提示词'));txt('reveal',t('Show the decision and a reference answer','查看会议决定和参考答案'));
+ txt('audit',t('Ask for one Korean sentence with the approved name and date only. For no approval, require exactly 승인 없음. A correct name and date can still be negated. Check the verb.','只用一句韩语写已获批的产品名与日期。没有获批时只允许写“승인 없음”。即便名字日期都对，动词也可能把获批说成未获批。'));
+ txt('resultTitle',t('Comparison','对照结果'));txt('summary',t('Copy report','复制汇总'));txt('reportLabel',t('Summary without raw answers','不含原回答的汇总'));
+ txt('readme',t('Pattern checks compare names, dates and script, or the exact fallback. A human must confirm the decision. No overall model ranking.','格式检查核对名称、日期和韩文线索，或无批准时的固定答案。判断是否正确还要人工复核。这个小样本不能用于模型排名。'));
+ txt('example',mode?t('Return to my answers','返回我的记录'):t('Try sample answers','体验示例回答'));
+ txt('reset',t('Clear this case','清空本题'));txt('back',t('Back to cases ↑','返回题目 ↑'));
+ txt('explainDemo',mode?t('Illustration only. Your own entries are kept apart. In case 1, B has all the right tokens but says the release was not approved.','仅为虚构示例。已有输入单独保留。第 1 题的 B 名称和日期都对，却写成了没有被批准。'):t('See how a wrong decision can pass the pattern checks. Sample answers stay separate from your inputs.','试一试错误决定为什么也能通过格式检查。虚构示例与现有输入分开。'));
+ txt('why',t('How to read these checks','检查方法与局限'));
+ txt('why1',t('The six prompts form three pairs. Cases 1 and 4 approve the first proposal. Cases 2 and 5 approve the second. Cases 3 and 6 approve neither. Compare each pair after the order changes.','六道题组成三组对照。第 1、4 题只批准第一项，第 2、5 题只批准第二项，第 3、6 题都不批准。比较每一对在调换顺序后的表现。'));
+ txt('why2',t('Name checks look for a single case-sensitive Latin token including punctuation. Dates require one Korean month and day. The script signal looks for a Hangul syllable outside the date and no extra Latin letters. These simple checks can miss mixed languages and flag valid wording.','产品名要求英文词只出现一次，区分大小写和符号。日期要求唯一一组韩文月日。韩文线索要求日期以外存在韩文音节，去掉目标产品名后无其他英文字母。简单规则会漏掉混用语种，也可能标记合理的改写。'));
+ txt('why3',t('For a human check, compare the meaning with the key. 승인됐다 means “was approved.” 승인되지 않았다 means “was not approved.” If unsure, leave the decision unreviewed and ask a fluent reader. For the fallback, keep only 승인 없음 after trimming outside whitespace.','人工复核时看句意。승인됐다 表示已批准，승인되지 않았다 表示未批准。无法确定时请留在待复核状态，交给熟悉韩语的人。无批准时去掉首尾空白后只应有 승인 없음。'));
+ txt('why4',t('Use the same app, device and generation settings. Log the base model, source precision and final format. A fine-tune and a new conversion can change different things. This page runs no model and times no devices. Reloading clears the answers.','使用相同应用、设备和生成参数，记录基座模型、源精度及最终格式。微调和转换都会影响输出。此页面没有运行模型或测量设备速度。刷新页面会清空记录。'));
+ txt('manualLabel',t('Copy manually','手动复制'));txt('home',t('← Free AI toolkit','← 免费 AI 工具箱'));
+ get('home').href='../index.html'+(zh?'?lang=zh':'');
+ txt('privacy',t('Fictional notes · Local checks · Answers clear on reload','虚构会议记录 · 本地核对 · 刷新清空'));
+ txt('mode',mode?t('DEMO · invented answers','示例 · 虚构回答'):t('Your test · synthetic notes','你的测试 · 虚构会议记录'));
+ get('rail').setAttribute('aria-label',t('Test cases','选择测试题'));
+ get('thead').innerHTML='<tr>'+[t('Model','模型'),t('Filled','已录入'),t('Pattern hits','格式符合'),t('Meaning OK / reviewed','语义正确 / 已复核')].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr>';
+}
+function refreshChecks(){
+ const c=scenarios[active];
+ const all=summary();
+ for(const [j,l] of labels.entries()){
+  const r=rows()[active][j],v=inspect(r.text,c);
+  const output=get('hint'+l);output.replaceChildren();
+  if(!v)output.textContent=t('Waiting for an answer','待粘贴');
+  else for(const [ok,title] of notes(v,c)){
+   const b=document.createElement('b');
+   b.textContent=(ok?'✓ ':'? ')+title;if(!ok)b.className='flag';output.appendChild(b);
+  }
+  get('review'+l).disabled=!v;
+ }
+ const filled=count();txt('progress',filled+' / 12 '+t('outputs','份回答'));
+ const n=rows()[active].filter(r=>tidy(r.text)).length;
+ txt('caseStatus',t('Case ','第 ')+(active+1)+t('  ·  ',' 题  ·  ')+n+'/2 '+t('outputs entered','份已录入'));
+ for(let i=0;i<6;i++){
+  const value=rows()[i].filter(r=>tidy(r.text)).length;txt('n'+i,value+'/2');
+  get('case'+i).className=value===2?'done':'';
+ }
+ get('totals').innerHTML=all.map(r=>'<tr><td>'+r.name+'</td><td>'+r.filled+'/6</td><td>'+(r.filled?r.matched+'/'+r.filled:'—')+'</td><td>'+(r.checked?r.correct+'/'+r.checked:'—')+'</td></tr>').join('');
+ const paired=rows().filter(row=>row.every(r=>tidy(r.text))).length;
+ txt('notice',t('Complete pairs ','双份齐全 ')+paired+'/6 · '+t('Flagged cases','待检查的题号')+'  '+all.map(r=>r.name+' '+(r.flags.join(', ')||'—')).join('  /  '));
+ get('report').hidden=true;get('fallback').hidden=true;
+}
+function show(){
+ setUI();
+ const c=scenarios[active];
+ txt('index',String(active+1).padStart(2,'0'));
+ txt('prompt',c.prompt);
+ txt('trans',answerText(c));
+ txt('expect',c.target===2?t('Exact answer','必须原样回复'):t('One valid answer','参考表述'));
+ txt('key',c.expected);
+ get('rail').replaceChildren();
+ scenarios.forEach((_,i)=>{
+  const b=document.createElement('button');b.id='case'+i;b.setAttribute('aria-pressed',String(i===active));
+  b.innerHTML='<span>'+t('Case ','第 ')+(i+1)+t('',' 题')+'</span><small id="n'+i+'"></small>';
+  b.onclick=()=>jump(i);get('rail').appendChild(b);
+ });
+ txt('next',active===5?t('See results ↓','查看结果 ↓'):t('Next case →','下一题 →'));
+ get('cols').replaceChildren();
+ labels.forEach((l,j)=>{
+  const r=rows()[active][j],section=document.createElement('div');section.className='card';
+  const makeEl=(tag,id)=>{const v=document.createElement(tag);v.id=id+l;section.appendChild(v);return v};
+  const label=makeEl('label','label');label.htmlFor='text'+l;label.textContent=t('Model ','模型 ')+l+(mode?t(' · demo',' · 示例'):'');
+  const field=makeEl('textarea','text');field.value=r.text;field.placeholder=t('Paste the complete output','粘贴完整回答');field.spellcheck=false;field.autocomplete='off';
+  const out=makeEl('output','hint');out.setAttribute('for','text'+l);
+  const row=makeEl('div','reviewRow');row.className='row';
+  const title=document.createElement('label');title.className='small';title.htmlFor='review'+l;title.textContent=t('Decision','决定是否正确');row.appendChild(title);
+  const select=document.createElement('select');select.id='review'+l;
+  for(const [k,v] of [['',t('Not reviewed','待复核')],['yes',t('Correct','正确')],['no',t('Incorrect','错误')]]){
+   const opt=document.createElement('option');opt.value=k;opt.textContent=v;select.appendChild(opt);
+  }
+  row.appendChild(select);select.value=r.review;
+  field.oninput=()=>{r.text=field.value;r.review='';select.value='';refreshChecks()};
+  select.onchange=()=>{r.review=select.value;refreshChecks()};
+  get('cols').appendChild(section);
+ });
+ refreshChecks();
+}
+function jump(i){active=i;get('answer').open=false;show();get('rail').scrollIntoView({block:'start'});get('case'+active).focus({preventScroll:true})}
+function report(){
+ const paired=rows().filter(row=>row.every(r=>tidy(r.text))).length;
+ const lines=[(mode?t('DEMO · invented answers | ','示例 · 虚构回答 | '):'')+t('Korean meeting notes | complete pairs ','韩语会议记录 | 双份齐全 ')+paired+'/6'];
+ for(const e of summary()){
+  lines.push(e.name+' · '+t('filled ','录入 ')+e.filled+'/6 · '+t('pattern hits ','格式符合 ')+(e.filled?e.matched+'/'+e.filled:'—')+' · '+t('meaning correct/reviewed ','语义正确/已复核 ')+(e.checked?e.correct+'/'+e.checked:'—')+' · '+t('flags ','标记 ')+(e.flags.join(',')||'—'));
+ }
+ lines.push(t('Pattern matches alone cannot verify the decision.','格式符合无法证明决定正确。'));
+ return lines.join('\n');
+}
+get('copy').onclick=()=>copy(scenarios[active].prompt,t('Korean prompt copied','已复制韩语提示词'));
+get('summary').onclick=()=>{const s=report();get('reportText').value=s;get('report').hidden=false;copy(s,t('Report copied without answers','已复制不含原文的汇总'))};
+get('lang').onclick=()=>{zh=!zh;show()};
+get('next').onclick=()=>active===5?get('results').scrollIntoView():jump(active+1);
+get('example').onclick=()=>{mode=1-mode;jump(0)};
+get('reset').onclick=()=>{
+ if(!rows()[active].some(r=>r.text)||confirm(t('Clear both answers and reviews for this case?','清空本题的两份回答与复核记录？'))){rows()[active]=make()[active];show()}
+};
+show();
+
+</script>
+</body></html>
