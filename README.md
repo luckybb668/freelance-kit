@@ -2,7 +2,7 @@
 
 **[Open the free toolkit →](https://luckybb668.github.io/freelance-kit/)** · [Download ZIP](https://github.com/luckybb668/freelance-kit/archive/refs/heads/main.zip) · English / 简体中文
 
-**[Try the catalog color checker](https://luckybb668.github.io/freelance-kit/catalog/)** · [30 sample SKUs](catalog/sample.tsv) · [Walkthrough](catalog/README.md)  
+**[Try the catalog color checker](https://luckybb668.github.io/freelance-kit/catalog/)** · [Excel template](catalog/Catalog-color-audit.xlsx) · [30 sample SKUs](catalog/sample.tsv) · [Walkthrough](catalog/README.md)  
 A blue shoe is listed as red. Use the warehouse record to decide what to fix. [用中文看操作步骤](catalog/README.md#中文操作步骤)
 
 ![$700 for an AI agent. $400 for a job that prohibits LLMs.](cover.png)

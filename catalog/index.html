@@ -25,6 +25,7 @@ nav,.lead,.arthead,.titleline{justify-content:space-between}nav{min-height:70px;
 .lead{align-items:flex-end;margin:38px 0 26px}.label{color:var(--forest);font-size:13px;font-weight:800;letter-spacing:.12em}
 h1{font-size:clamp(39px,4.2vw,62px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 10px}
 .intro,.context,.guide>p:not(.label){color:var(--muted)}.intro{max-width:715px}
+.book{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:var(--forest);text-decoration-thickness:1px;text-underline-offset:4px}.book:hover{color:#a6371d}
 .primary,.line{padding:10px 17px;min-height:43px;border:1px solid var(--ink);white-space:nowrap}
 .primary{color:white;background:var(--ink)}.primary:hover{background:var(--forest)}.line{background:var(--card);border-color:#adbbb2}
 .line:hover:not(:disabled){background:#eaf1eb}.quiet{padding:6px;font-size:14px;color:var(--forest);text-decoration:underline;text-underline-offset:4px}
@@ -106,7 +107,8 @@ h1{font-size:33px}.primary,.line{padding:8px 10px}.summaries button{font-size:11
 </header>
 <main class="wrap">
  <div class="lead"><div><p class="label" data-k="kicker">CATALOG QA</p><h1 data-k="hero">Which color ships?</h1>
- <p class="intro" data-k="intro">Compare store colors with photo labels. Check the box before changing the listing.</p></div>
+ <p class="intro" data-k="intro">Compare store colors with photo labels. Check the box before changing the listing.</p>
+ <a class="book" id="book" data-k="book" href="Catalog-color-audit.xlsx" download="Catalog-color-audit.xlsx">Download the 30-row Excel template</a></div>
  <div class="actions"><button id="openInput" class="line" data-k="paste">Paste rows</button><button class="primary" id="export" data-k="export">Export CSV ↓</button></div></div>
  <section class="stage" aria-label="SKU">
    <div class="art">
@@ -314,6 +316,7 @@ importTitle:['Paste three columns','粘贴三列数据'],cancel:['Cancel','取�
 instructions:['Copy up to 1,000 rows from a spreadsheet. Separate columns with tabs or commas. Use a unique SKU and the colors red, blue, black or unknown. Empty colors go to review. The header below is optional.','从表格复制最多 1,000 行。用制表符或逗号分列。货号须唯一，颜色使用 red、blue、black 或 unknown。颜色留空会标为待复核。可带以下表头。'],
 replace:['Applying replaces the current rows and warehouse notes. Export first to keep them.','应用后将替换当前数据和仓库记录。如需保留请先导出。'],
 template:['Sample TSV ↓','下载示例 TSV ↓'],apply:['Use these rows','使用这些行'],
+book:['Download the 30-row Excel template','下载 30 行 Excel 审核模板'],
 resetNote:['Restore the 30 sample rows and the example price. Your pasted rows and warehouse notes will be cleared. Export first to keep them.','恢复 30 行样本和示例价格，同时清空粘贴数据和仓库记录。如需保留请先导出。'],
 confirm:['Restore sample','恢复样本'],required:['Paste at least one row of data.','请至少粘贴一行数据。'],
 limit:['Use at most 1,000 product rows.','最多支持 1,000 行商品。'],
@@ -381,6 +384,7 @@ function draw(){
  document.documentElement.lang=lang?'zh-CN':'en';document.title=lang?'商品颜色检查 · Langge':'Catalog color check · Langge';
  const localKit=typeof location!=='undefined'&&location.protocol==='file:'&&location.pathname.endsWith('/catalog/index.html');
  $('homeLink').href=(localKit?'../index.html':'https://luckybb668.github.io/freelance-kit/')+(lang?'?lang=zh':'');
+ $('book').href=(typeof location!=='undefined'&&location.protocol==='file:'&&!localKit?'https://luckybb668.github.io/freelance-kit/catalog/':'')+'Catalog-color-audit.xlsx';
  document.querySelectorAll('[data-k]').forEach(n=>n.textContent=t(n.dataset.k));
  $('lang').textContent=lang?'English':'简体中文';
  $('search').placeholder=t('search');$('search').setAttribute('aria-label',t('search'));$('input').setAttribute('aria-label',t('paste'));
