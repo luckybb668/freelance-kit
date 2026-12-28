@@ -8,6 +8,9 @@ A blue shoe is listed as red. Use the warehouse record to decide what to fix. [�
 **[Compare two agent runs by case](https://luckybb668.github.io/freelance-kit/harness/)** · [10-row test sheet](sample-06-harness.csv) · [中文逐项对比](https://luckybb668.github.io/freelance-kit/harness/?lang=zh)  
 Both examples score 8/10. Find the new failure, fix it in the sample and copy the CI summary.
 
+**[Did the AI read the whole file?](https://luckybb668.github.io/freelance-kit/coverage/)** · [Four-chat test](coverage/README.md) · [中文测试](https://luckybb668.github.io/freelance-kit/coverage/?lang=zh)  
+Two 5,000-row files share a preview. One contains the order. See when your AI has enough evidence to answer.
+
 ![$700 for an AI agent. $400 for a job that prohibits LLMs.](cover.png)
 
 **27 Dec 2026 · @LANGGEJUSTIN**
