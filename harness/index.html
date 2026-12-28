@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare two runs of a tool-using agent by test case. Spot regressions hidden by the same overall score. Works offline in English and Chinese.">
+<title>Tool calls, case by case · Freelance Kit</title>
+<style>:root{--ink:#132b25;--muted:#516860;--green:#123f32;--line:#d7dfd6;--red:#9b3825;--paper:#f6f6ef;--mint:#d1ef8b;--white:#fff;--mono:Consolas,"SFMono-Regular",monospace}
+#meaning{overflow-wrap:anywhere}.summary{min-width:0}.table tbody th,.table tbody td{min-width:0}.table tbody tr{line-height:1.38}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.56 system-ui,"Microsoft YaHei",sans-serif}
+button,textarea,input{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{background:white;border:1px solid #bdcfc4;border-radius:9px;padding:9px 15px;min-height:41px;font-weight:650;line-height:1.3;font-size:14px}button:hover{background:#eaf2de}button.primary,button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#205e4b}button:focus-visible,a:focus-visible,textarea:focus{outline:3px solid #547edb;outline-offset:3px}
+a{color:#14553d;font-weight:650;text-underline-offset:3px}p,h1,h2{margin:0}p,small{color:var(--muted)}.shell{max-width:1140px;margin:auto;padding:0 25px 50px}header,.title,.bar,.board,.filters,.options,.score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}header span{margin-right:auto;font:600 12px var(--mono);border-left:1px solid #b6c9bd;color:var(--muted);padding-left:14px}header a{text-decoration:none}header button{background:transparent;padding:6px 12px;min-height:36px}
+.title{margin:34px 0 25px;align-items:flex-end}.title p{max-width:770px;font-size:16px}.title button{padding:13px 20px;font-size:15px}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;line-height:1.13;margin-bottom:12px}h2{font-size:21px;line-height:1.32;letter-spacing:-.024em}html[lang=zh] h1{letter-spacing:-.025em}html[lang=zh] h2{letter-spacing:0}
+.board{background:var(--green);border-radius:19px;color:#fff;gap:24px;padding:30px 36px}.summary{flex:1 1 315px}.flag{color:var(--mint);font:600 13px var(--mono);letter-spacing:.05em}.summary p{color:#fff}#summary{margin:11px 0 5px;font-size:clamp(25px,3vw,35px);font-weight:680;line-height:1.25;letter-spacing:-.025em}#meaning{font-size:15px;color:#d5e5dd}
+.score{flex:0 1 430px;flex-wrap:nowrap}.score div{flex:1;display:grid;gap:6px}.score div>span{color:#d5e5dd;font-size:14px}.score b{line-height:1.2;font-size:clamp(29px,4.6vw,48px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.score b small{color:#b5d2c4;font-size:.53em;font-weight:500;letter-spacing:-.05em}.track{height:7px;display:block;background:#446c5b;border-radius:5px;overflow:hidden}.track i{background:var(--mint);height:100%;display:block}.arrow{font-size:25px;color:#b9d3c7;margin:0 2px}.long b{font-size:clamp(20px,3.2vw,35px)}#statusHead{margin:29px 0 13px}.filters{justify-content:flex-start;gap:8px;margin-bottom:15px}.filters button{padding:8px 13px;min-height:38px}.filters b{font:700 13px var(--mono);padding-left:8px}
+.table,.ci,.input{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.table{overflow:auto;max-height:570px}table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;table-layout:fixed;font-size:14px}thead th{position:sticky;top:0;background:#e8eee6;font-size:13px;font-weight:650;z-index:1}th,td{padding:13px 14px;overflow-wrap:anywhere}td,tbody th{border-top:1px solid #e2e9e2}th:first-child{width:23%}th:nth-child(2){width:16%}th:last-child{width:15%;text-align:right}td:last-child{text-align:right;font-family:var(--mono)}td small,th small{display:block;font:13px/1.5 var(--mono)}tbody tr:hover{background:#fafcf8}td code{font:14px var(--mono)}.pill{display:inline-block;font-weight:680;padding:4px 9px;border-radius:5px;font-size:13px}.regressed{color:var(--red);background:#ffebe4}.fixed{color:#075039;background:#dcf4e6}.miss{color:#795317;background:#fdf2ce}.passed{color:#466256;background:#edf1ee}.bad{font-weight:700;color:var(--red)}#shown,.input p,footer,#empty{font-size:14px}#empty{padding:26px;text-align:center}.gap{margin:12px 0 24px}.ci,.input{padding:22px}.ci pre{font:15px/1.67 var(--mono);background:#f1f5ee;border-radius:10px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0 0}.ci span{color:#0e573b}footer{margin-top:19px}footer p+p{margin-top:9px}.input{margin:0 0 19px}.input p{margin:10px 0}.input>code{display:block;overflow-wrap:anywhere;background:#f2f6ef;padding:8px 12px;font:14px/1.45 var(--mono)}.options{justify-content:flex-start;gap:13px;margin:12px 0}.options input{accent-color:var(--green)}.options label{cursor:pointer;font-size:14px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.columns label,#one{display:grid;gap:6px;font-size:14px;margin-top:14px;font-weight:650}textarea{width:100%;resize:vertical;min-height:97px;border:1px solid #a9c4b6;padding:10px;border-radius:7px;white-space:pre;overflow:auto;font:14px/1.6 var(--mono)}#err{color:#91301e;font-weight:650;margin:12px 0 0;overflow-wrap:anywhere}
+@media(max-width:850px){.score{flex:1 1 375px}.board{padding:25px}.title{margin:24px 0}.title p{max-width:640px}.shell{padding-inline:18px}}
+@media(max-width:740px){html{font-size:15px}header{gap:8px}header span{display:none}.shell{padding:0 14px 34px}.title{margin:22px 0 17px}.title p{font-size:15px}.title button{width:100%;padding:12px}h1{font-size:32px}.board{padding:21px;gap:17px}.score div{min-width:0}.score b{font-size:34px}.score.long b{font-size:clamp(19px,5.7vw,26px)}.score div>span{font-size:13px}.arrow{font-size:19px;margin:0}.score{gap:9px}.ci,.input{padding:15px}.ci pre{font-size:13px;padding:12px}.columns{grid-template-columns:1fr;gap:0}.filters{gap:6px}.filters button{padding:7px 10px;font-size:13px}#statusHead{gap:5px}#statusHead small{width:100%}#statusHead{margin:22px 0 12px}.table{max-height:535px}table,tbody{display:block}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}tbody tr{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:9px 12px;padding:14px 15px;border-bottom:1px solid var(--line)}tbody tr:last-child{border:0}tbody th,td{padding:0;border:0}tbody th:first-child{width:auto;font-size:16px}td:nth-child(2){text-align:right}td:last-child{text-align:left}td[data-k]::before{content:attr(data-k);display:block;color:#597469;margin-bottom:3px;font:13px system-ui}td code{font-size:13px}.gap{gap:7px}.gap button{padding:8px 11px}.ci h2{font-size:18px}#copy{font-size:13px}.filters b{padding-left:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a id="back" href="../index.html">← Freelance Kit</a><span>06 &nbsp;/&nbsp; TOOL USE</span><button id="switch">简体中文</button></header>
+<main>
+<section class="title"><div><h1 id="heading"></h1><p id="deck"></p></div><button id="load" class="primary" aria-controls="inputs" aria-expanded="false"></button></section>
+<section class="input" id="inputs" hidden>
+ <div class="bar"><h2 id="importHead"></h2><button id="reset"></button></div>
+ <div class="options"><label><input type="radio" name="format" id="split" checked> <span id="pasteTwo"></span></label><label><input type="radio" name="format" id="pair"> <span id="pasteOne"></span></label></div>
+ <p id="inputHint"></p><code id="schema"></code>
+ <div class="columns" id="sides">
+  <label><span id="before"></span><textarea id="old" rows="7" spellcheck="false" autocapitalize="none"></textarea></label>
+  <label><span id="after"></span><textarea id="new" rows="7" spellcheck="false" autocapitalize="none"></textarea></label>
+ </div>
+ <label id="one" hidden><span id="single"></span><textarea id="combined" rows="8" spellcheck="false" autocapitalize="none"></textarea></label>
+ <p id="note"></p>
+ <div class="bar"><button class="primary" id="check"></button><button id="clear"></button></div>
+ <p role="alert" id="err" hidden></p>
+</section>
+<section id="results" aria-live="polite">
+ <div class="board">
+  <div class="summary"><span class="flag" id="source"></span><p id="summary"></p><p id="meaning"></p></div>
+  <div class="score"><div><span id="labelA"></span><b id="aScore"></b><span id="aBar" class="track"></span></div><span class="arrow">→</span><div><span id="labelB"></span><b id="bScore"></b><span id="bBar" class="track"></span></div></div>
+ </div>
+ <div class="bar" id="statusHead"><h2 id="diff"></h2><small id="timing"></small></div>
+ <div id="buttons" class="filters" role="group"></div>
+ <div class="table"><table><thead id="thead"></thead><tbody id="rows"></tbody></table><p id="empty" hidden></p></div>
+ <div class="bar gap"><p id="shown"></p><button id="save"></button></div>
+ <div class="ci">
+  <div class="bar"><h2 id="ciHead"></h2><button id="copy"></button></div>
+  <pre id="message" tabindex="0"></pre><span id="copied" role="status"></span>
+ </div>
+</section>
+<footer><p id="method"></p><p><a id="sampleLink" href="../sample-06-harness.csv" download="sample-06-harness.csv"></a>　·　<a id="readme" href="https://github.com/luckybb668/freelance-kit/tree/main/harness" target="_blank" rel="noopener noreferrer"></a></p></footer>
+</main></div>
+<script>'use strict';
+const pairHeader='case,expected_tool,baseline_tool,candidate_tool,baseline_pass,candidate_pass,baseline_ms,candidate_ms';
+const runHeader='case,expected_tool,actual_tool,ms';
+const sampleText="case,expected_tool,baseline_tool,candidate_tool,baseline_pass,candidate_pass,baseline_ms,candidate_ms\nCheck stock,inventory,inventory,inventory,1,1,510,490\nList open orders,orders,orders,orders,1,1,620,607\nGet current policy,policy,search,policy,0,1,590,604\nFind a part,catalog,catalog,catalog,1,1,570,502\nMissing SKU,clarify,clarify,inventory,1,0,422,510\nOrder by ID,orders,orders,orders,1,1,610,701\nNo region,clarify,inventory,inventory,0,0,555,568\nGet hours,hours,hours,hours,1,1,404,410\nList locations,locations,locations,locations,1,1,622,603\nFind manual,docs,docs,docs,1,1,710,606";
+const kinds=['regressed','fixed','miss','passed'];
+function issue(en,cn){throw Object.assign(new Error(en),{cn})}
+function parseTable(text,expected,label){
+ if(text.length>1000000)issue('Limit each input to 1 million characters.','单次输入最多 100 万字符。');
+ const body=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+ const out=new Map(),head=expected.split(',');
+ let delimiter='',order;
+ for(let pos=0;pos<body.length;pos++){
+  const line=body[pos];
+  if(!line.trim())continue;
+  const fail=(en,cn)=>issue(label+' · Row '+(pos+1)+' — '+en,label+' · 第 '+(pos+1)+' 行，'+cn);
+  if(!delimiter)delimiter=line.includes('\t')?'\t':',';
+  const fields=[];let val='',quoted=false,closed=false;
+  for(let i=0;i<line.length;i++){
+   const c=line[i];
+   if(quoted){
+    if(c!=='"')val+=c;
+    else if(line[i+1]==='"'){val+='"';i++}
+    else{quoted=false;closed=true}
+   }else if(c===delimiter){
+    fields.push(val.trim());val='';closed=false;
+   }else if(c==='"'&&!val.trim()&&!closed){val='';quoted=true}
+   else if(c==='"'||(closed&&!/\s/.test(c)))fail('Check the quotes. Use one line per case.','引号有误。每个用例占一行。');
+   else val+=c;
+  }
+  if(quoted)fail('Unclosed quote. Use one line per case.','引号未闭合，每个用例占一行。');
+  fields.push(val.trim());
+  if(!order){
+   const keys=fields.map(v=>v.toLowerCase());
+   order=head.map(h=>keys.indexOf(h));
+   if(keys.length!==head.length||order.includes(-1))fail('Include exactly these headers: '+expected,'请完整保留这些列名 '+expected);
+   continue;
+  }
+  if(fields.length!==head.length)fail('Expected '+head.length+' cells.','应有 '+head.length+' 列。');
+  const row=Object.fromEntries(head.map((h,i)=>[h,fields[order[i]]]));
+  for(const field of head){
+   const v=row[field];
+   if(!v||v.length>150||/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u.test(v))fail('Invalid or missing value in '+field+'.','请检查 '+field+'。每项为 1 至 150 个字符。');
+   if(field==='ms'||field.endsWith('_ms')){
+    if(!/^\d{1,9}(?:\.\d{1,3})?$/.test(v))fail('Use nonnegative milliseconds with up to 9 integer and 3 decimal digits.','毫秒数应非负，最多 9 位整数、3 位小数。');
+   }else if(/^[=+\-@＝＋－＠]/u.test(v.normalize('NFKC').trimStart()))fail('Start the name with a letter or number.','名称不能以公式符号开头。');
+  }
+  const key=row.case;
+  if(out.has(key))fail('Duplicate case "'+key+'".','用例名重复，'+key+'。');
+  if(expected===pairHeader)for(const side of ['baseline','candidate']){
+   const observed=row[side+'_tool']===row.expected_tool?'1':'0';
+   if(row[side+'_pass']!==observed)fail(side+'_pass should be '+observed+' for exact tool matching.',side+'_pass 与工具名是否一致不符，按精确匹配应填 '+observed+'。');
+  }
+  out.set(key,row);
+  if(out.size>1000)issue('Max 1,000 cases per run.','每次最多 1,000 条用例。');
+ }
+ if(!out.size)issue('Include a header and at least one data row.','请提供列名和至少一行数据。');
+ return out;
+}
+function buildRows(first,second=null){
+ const pairs=[];
+ if(second===null)pairs.push(...parseTable(first,pairHeader,'A+B').values());
+ else{
+  const a=parseTable(first,runHeader,'A'),b=parseTable(second,runHeader,'B');
+  const onlyA=[...a.keys()].filter(id=>!b.has(id)),onlyB=[...b.keys()].filter(id=>!a.has(id));
+  if(onlyA.length||onlyB.length){
+   const short=l=>l.slice(0,4).join(', ')+(l.length>4?' …':'');
+   const both='A ('+onlyA.length+') '+short(onlyA)+' · B ('+onlyB.length+') '+short(onlyB);
+   issue('The case sets differ. Only in '+both,'两边用例不一致。以下用例仅出现在各自一侧，'+both);
+  }
+  for(const [key,x] of a){
+   const y=b.get(key);
+   if(x.expected_tool!==y.expected_tool)issue('The expected tool changed for '+key+'. Align the test first.',key+' 的预期工具改变，请先统一验收条件。');
+   pairs.push({case:key,expected_tool:x.expected_tool,baseline_tool:x.actual_tool,candidate_tool:y.actual_tool,baseline_ms:x.ms,candidate_ms:y.ms});
+  }
+ }
+ return pairs.map((r,i)=>{
+  const expected=r.expected_tool,a=r.baseline_tool,b=r.candidate_tool,old=a===expected,now=b===expected;
+  const delta=(Math.round(Number(r.candidate_ms)*1000)-Math.round(Number(r.baseline_ms)*1000))/1000;
+  return {id:i+1,name:r.case,expected,a,b,old,now,delta,am:r.baseline_ms,bm:r.candidate_ms,kind:old?(now?'passed':'regressed'):(now?'fixed':'miss')};
+ });
+}
+function totals(rows){
+ const v={a:0,b:0,all:rows.length,regressed:0,fixed:0,passed:0,miss:0};
+ for(const r of rows){v[r.kind]++;v.a+=Number(r.old);v.b+=Number(r.now)}
+ return v;
+}
+function sign(n){return (n>0?'+':'')+n}
+function regressionText(rows){
+ const s=totals(rows);
+ return ['Tool choice · '+s.a+'/'+s.all+' → '+s.b+'/'+s.all,'Regressions '+s.regressed+' · Fixes '+s.fixed+' · Still failing '+s.miss,
+ ...rows.filter(r=>r.kind==='regressed').map(r=>r.name+': expected '+r.expected+', got '+r.b+' ('+sign(r.delta)+' ms vs baseline)')].join('\n');
+}
+function csv(rows){
+ return '\uFEFF'+rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+}
+function exportRows(rows){
+ return csv([['case','outcome','expected_tool','baseline_tool','candidate_tool','baseline_ms','candidate_ms','delta_ms'],...rows.map(r=>[r.name,r.kind,r.expected,r.a,r.b,r.am,r.bm,r.delta])]);
+}
+function asRun(rows,which){
+ return csv([runHeader.split(','),...rows.map(r=>[r.name,r.expected,r[which],r[which+'m']])]).slice(1).trimEnd();
+}
+
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+const $=id=>document.getElementById(id);
+const t=(en,cn)=>zh?cn:en;
+const put=(id,en,cn)=>$(id).textContent=t(en,cn);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const baseline=buildRows(sampleText);
+let active=baseline,filter='all',demo=true,lastErr=null,stale=false;
+const label=k=>({all:t('All','全部'),regressed:t('Regressed','退步'),fixed:t('Fixed','修好'),miss:t('Still failing','两次都错'),passed:t('Both passed','两次都对')})[k];
+function showPanel(on){
+ $('inputs').hidden=!on;$('load').setAttribute('aria-expanded',String(on));
+ put('load',on?(stale?'Compare cases':'Hide inputs'):'Compare your runs',on?(stale?'按用例对比':'收起输入区'):'对比自己的结果');
+}
+function format(){
+ const two=$('split').checked;
+ $('sides').hidden=!two;$('one').hidden=two;
+ $('schema').textContent=two?runHeader:pairHeader;
+ put('inputHint',two?'Paste two CSV or TSV tables, one per run. Include these four headers. Case names must be unique. Row order may differ.':'Paste the eight-column sheet from brief 06, with headers. Use 1 for a matching tool and 0 for a mismatch.',two?'分别粘贴两份 CSV 或制表符表格，包含以下四列标题。用例名不能重复，行序可以不同。':'粘贴第六项的八列表格，保留列名。工具名相符填 1，不符填 0。');
+}
+function drawTable(){
+ const s=totals(active);
+ $('buttons').innerHTML=['all',...kinds].map(k=>'<button data-kind="'+k+'" aria-pressed="'+(k===filter)+'">'+label(k)+'<b>'+s[k]+'</b></button>').join('');
+ const heads=[t('Case','用例'),t('Outcome','变化'),t('Expected','预期工具'),t('A · Baseline','A · 旧版'),t('B · Candidate','B · 新版'),t('Time Δ','耗时差')];
+ $('thead').innerHTML='<tr>'+heads.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr>';
+ const selected=kinds.flatMap(k=>(filter==='all'||filter===k)?active.filter(r=>r.kind===k):[]);
+ const tool=(name,ok,ms,k)=>'<td data-k="'+heads[k]+'"><code class="'+(ok?'':'bad')+'">'+esc(name)+'</code><small>'+ms+' ms</small></td>';
+ $('rows').innerHTML=selected.map(r=>'<tr><th scope="row"><small>#'+String(r.id).padStart(2,'0')+'</small>'+esc(r.name)+'</th><td><span class="pill '+r.kind+'">'+label(r.kind)+'</span></td><td data-k="'+heads[2]+'"><code>'+esc(r.expected)+'</code></td>'+tool(r.a,r.old,r.am,3)+tool(r.b,r.now,r.bm,4)+'<td data-k="'+heads[5]+'">'+sign(r.delta)+' ms</td></tr>').join('');
+ $('rows').closest('.table').scrollTop=0;
+ $('empty').hidden=selected.length>0;
+ put('empty','No cases in this group.','这一组没有用例。');
+ put('shown','Showing '+selected.length+' of '+s.all+' cases','当前显示 '+selected.length+' / '+s.all+' 条');
+}
+function draw(){
+ const s=totals(active);$('results').hidden=stale;
+ put('source',demo?'BRIEF 06  /  SYNTHETIC SAMPLE':'YOUR DATA  /  LOCAL ONLY',demo?'第 06 项  /  模拟数据':'你的数据  /  仅在本页处理');
+ const diff=s.b-s.a;
+ let en=diff===0?'Same score.':diff>0?'Higher score.':'Lower score.';
+ let cn=diff===0?'总分持平':diff>0?'总分提高':'总分下降';
+ en+=s.regressed?' '+s.regressed+' new '+(s.regressed===1?'failure.':'failures.'):' No new failures.';
+ cn+='，'+(s.regressed?s.regressed+' 项退步':'无新增错误');
+ $('summary').textContent=t(en,cn);
+ const r=active.find(v=>v.kind==='regressed');
+ if(r){
+  if(demo)put('meaning','With no SKU, B checks inventory. A asked which item the shopper meant.','用户没给商品编号，旧版先追问商品，新版却直接查库存。');
+  else put('meaning','In “'+r.name+'”, B chose '+r.b+' instead of '+r.expected+'.','“'+r.name+'” 应选 '+r.expected+'，新版选择了 '+r.b+'。');
+ }else put('meaning',s.fixed+' fixed, '+s.miss+' still failing, '+s.passed+' passed in both runs.','修好 '+s.fixed+' 条，两次都错 '+s.miss+' 条，两次都对 '+s.passed+' 条。');
+ $('aScore').closest('.score').classList.toggle('long',s.all>99);
+ for(const v of ['a','b']){
+  $(v+'Score').innerHTML=s[v]+'<small> / '+s.all+'</small>';
+  $(v+'Bar').innerHTML='<i style="width:'+(s[v]*100/s.all)+'%"></i>';
+ }
+ drawTable();$('message').textContent=regressionText(active);$('copied').textContent='';
+}
+function translate(){
+ document.documentElement.lang=zh?'zh':'en';document.title=t('Tool calls, case by case · Freelance Kit','逐项对比工具调用 · 接单工具箱');
+ put('back','← Freelance Kit','← 返回接单工具箱');
+ $('back').href='../index.html'+(zh?'?lang=zh':'')+'#job5';
+ put('switch','简体中文','English');
+ put('heading','Which tool call changed?','哪一次工具调用变了？');
+ put('deck','Match two agent runs by case name. See what broke, what improved and what still fails.','按用例名对齐两次智能体运行，先查新增错误，再看修复和持续失败的项目。');
+ put('importHead','Bring your own results','导入对比数据');
+ put('pasteTwo','Two runs','两份独立结果');put('pasteOne','One paired sheet','一张对照表');
+ put('before','A · Baseline','A · 旧版');put('after','B · Candidate','B · 新版');
+ put('single','A + B · Paired results','A + B · 两版对照');
+ put('note','Processed only in this tab. Use anonymized examples. Max 1,000 cases per run, one line per case.','数据只在当前页面处理。请使用脱敏样本，每条用例占一行，每份最多 1,000 条。');
+ put('check','Compare cases','按用例对比');put('clear','Clear inputs','清空输入');put('reset','Restore example','恢复示例');
+ put('labelA','A · Baseline','A · 旧版');put('labelB','B · Candidate','B · 新版');
+ put('diff','Case results','逐项结果');
+ put('timing','Time Δ = B − A. Positive means slower.','耗时差为 B 减 A，正数代表变慢。');
+ $('buttons').setAttribute('aria-label',t('Filter outcomes','筛选结果'));
+ put('save','Download all results · CSV','下载全部结果 CSV');
+ put('ciHead','CI summary','持续集成报告');
+ put('copy','Copy in English','复制英文摘要');
+ put('method','This check compares the recorded tool name with the expected one, exactly and case-sensitively. It trims outside spaces. It does not grade arguments, final answers or later calls. A single run cannot establish reliability.','每个用例只核对记录中的一次工具选择。去除首尾空格后精确匹配，区分大小写。参数、最终回答及之后的调用均未参与评分。单次运行无法判断稳定性。');
+ put('sampleLink','Get the 10-row sample CSV','下载 10 行示例 CSV');put('readme','Format guide','格式说明');
+ format();showPanel(!$('inputs').hidden);draw();error();
+}
+function error(){ $('err').hidden=!lastErr;$('err').textContent=lastErr?t(lastErr.message,lastErr.cn||lastErr.message):'' }
+function dirty(){
+ lastErr=null;error();stale=true;$('results').hidden=true;showPanel(true);
+}
+function reset(){
+ active=baseline;demo=true;stale=false;lastErr=null;filter='all';
+ $('old').value=asRun(baseline,'a');$('new').value=asRun(baseline,'b');
+ $('combined').value=sampleText;draw();error();showPanel(!$('inputs').hidden);
+}
+$('buttons').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-kind]');if(!button)return;
+ filter=button.dataset.kind;drawTable();
+ $('buttons').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+});
+$('switch').onclick=()=>{zh=!zh;translate()};
+$('load').onclick=()=>{if(stale&&!$('inputs').hidden){$('check').click();return}showPanel($('inputs').hidden)};
+$('split').onchange=$('pair').onchange=()=>{format();dirty()};
+$('old').oninput=$('new').oninput=$('combined').oninput=dirty;
+$('clear').onclick=()=>{for(const name of ['old','new','combined'])$(name).value='';dirty();$($('split').checked?'old':'combined').focus()};
+$('reset').onclick=reset;
+$('check').onclick=()=>{
+ try{
+  active=$('split').checked?buildRows($('old').value,$('new').value):buildRows($('combined').value);
+  demo=JSON.stringify(active)===JSON.stringify(baseline);
+  filter='all';stale=false;lastErr=null;error();draw();showPanel(false);
+  $('results').scrollIntoView({block:'nearest'});
+ }catch(e){dirty();lastErr=e;error()}
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('message').textContent);put('copied','Copied.','已复制。')}
+ catch{
+  const r=document.createRange();r.selectNodeContents($('message'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+  put('copied','Selected. Copy the text manually.','已选中，请复制文本。');
+ }
+};
+$('save').onclick=()=>{
+ const href=URL.createObjectURL(new Blob([exportRows(active)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=href;a.download=demo?'tool-diff-example.csv':'tool-diff.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1700);
+};
+reset();translate();
+</script></body></html>
