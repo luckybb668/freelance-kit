@@ -100,7 +100,7 @@ h1{font-size:33px}.primary,.line{padding:8px 10px}.summaries button{font-size:11
 <body>
 <header>
  <nav class="wrap" aria-label="Site">
- <a class="brand" href="https://luckybb668.github.io/freelance-kit/" rel="noreferrer"><span class="symbol">L</span> <span>LANGGE</span><span class="slash">/</span><span data-k="kit">Freelance kit</span></a>
+ <a class="brand" id="homeLink" href="https://luckybb668.github.io/freelance-kit/" rel="noreferrer"><span class="symbol">L</span> <span>LANGGE</span><span class="slash">/</span><span data-k="kit">Freelance kit</span></a>
  <div class="actions"><a href="https://github.com/luckybb668/freelance-kit/tree/main/catalog" rel="noreferrer" target="_blank">GitHub ↗</a><button type="button" class="language" id="lang">简体中文</button></div>
  </nav>
 </header>
@@ -177,7 +177,7 @@ h1{font-size:33px}.primary,.line{padding:8px 10px}.summaries button{font-size:11
 const inputRows="sku\tcatalog_color\tphoto_label\nS01-BLUE\tblue\tred\nS01-RED\tred\tred\nS01-BLACK\tblack\tblack\nS02-BLUE\tblue\tblue\nS02-RED\tred\tblue\nS02-BLACK\tblack\tblack\nS03-BLUE\tblue\tblue\nS03-RED\tred\tred\nS03-BLACK\tblack\tred\nS04-BLUE\tblue\tblue\nS04-RED\tred\tred\nS04-BLACK\tblack\tblack\nS05-BLUE\tblue\tblack\nS05-RED\tred\tred\nS05-BLACK\tblack\tblack\nS06-BLUE\tblue\tblue\nS06-RED\tred\tunknown\nS06-BLACK\tblack\tblack\nS07-BLUE\tblue\tblue\nS07-RED\tred\tred\nS07-BLACK\tblack\tunknown\nS08-BLUE\tblue\tblue\nS08-RED\tred\tred\nS08-BLACK\tblack\tblack\nS09-BLUE\tblue\tblue\nS09-RED\tred\tred\nS09-BLACK\tblack\tblack\nS10-BLUE\tblue\tblue\nS10-RED\tred\tred\nS10-BLACK\tblack\tblack";
 const shade={red:'#cf493b',blue:'#2e6dd4',black:'#242a33',unknown:'#83928f'};
 const palette=['red','blue','black'];
-let lang=0;
+let lang=typeof location!=='undefined'&&location.search==='?lang=zh'?1:0;
 const t=k=>vocab[k][lang];
 function parseRows(value) {
  const lines=value.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
@@ -379,6 +379,8 @@ function pricing(){
 }
 function draw(){
  document.documentElement.lang=lang?'zh-CN':'en';document.title=lang?'商品颜色检查 · Langge':'Catalog color check · Langge';
+ const localKit=typeof location!=='undefined'&&location.protocol==='file:'&&location.pathname.endsWith('/catalog/index.html');
+ $('homeLink').href=(localKit?'../index.html':'https://luckybb668.github.io/freelance-kit/')+(lang?'?lang=zh':'');
  document.querySelectorAll('[data-k]').forEach(n=>n.textContent=t(n.dataset.k));
  $('lang').textContent=lang?'English':'简体中文';
  $('search').placeholder=t('search');$('search').setAttribute('aria-label',t('search'));$('input').setAttribute('aria-label',t('paste'));
