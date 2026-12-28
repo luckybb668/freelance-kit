@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare photo labels with catalog colors. Try a 30-SKU exercise, check the warehouse reference and export a review sheet. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Catalog color check · Langge</title>
+<style>
+:root{--paper:#f7f4ea;--card:#fffefa;--ink:#102f2c;--muted:#50625e;--edge:#ccd5ca;--accent:#ffd66b;--forest:#0a5448;--wash:#edf2e9;--red:#a53120;--blue:#255db4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.55 'Segoe UI','Microsoft YaHei UI','PingFang SC',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,p,table,blockquote{margin:0}a{color:inherit;text-underline-offset:3px}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:9px}button,a{touch-action:manipulation}
+button{cursor:pointer;background:transparent;font-size:14px;font-weight:650}button:disabled{opacity:.45;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #df7619;outline-offset:3px}
+input,textarea{border:1px solid #b9c9c1;min-width:0;background:#fff;padding:9px 12px;font-size:15px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 76px));margin:auto}
+header{background:var(--ink);color:#fffefa}
+nav,.lead,.actions,.brand,.arthead,.titleline,.tablebar,.answers,.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.lead,.arthead,.titleline{justify-content:space-between}nav{min-height:70px;font-size:14px}
+.brand{text-decoration:none;font-weight:600;font-size:16px}.brand span:nth-child(2){font-size:15px;font-weight:800;letter-spacing:1.5px}.symbol{background:var(--accent);display:inline-grid;place-items:center;color:var(--ink);width:30px;height:30px;border-radius:8px;font-size:21px;font-weight:900}
+.slash{opacity:.52}.language{border:1px solid #7f9c92;font-size:13px;padding:5px 11px}nav .actions{gap:20px}nav .actions a{text-decoration:none}
+.lead{align-items:flex-end;margin:38px 0 26px}.label{color:var(--forest);font-size:13px;font-weight:800;letter-spacing:.12em}
+h1{font-size:clamp(39px,4.2vw,62px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 10px}
+.intro,.context,.guide>p:not(.label){color:var(--muted)}.intro{max-width:715px}
+.primary,.line{padding:10px 17px;min-height:43px;border:1px solid var(--ink);white-space:nowrap}
+.primary{color:white;background:var(--ink)}.primary:hover{background:var(--forest)}.line{background:var(--card);border-color:#adbbb2}
+.line:hover:not(:disabled){background:#eaf1eb}.quiet{padding:6px;font-size:14px;color:var(--forest);text-decoration:underline;text-underline-offset:4px}
+.stage{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #c4cec3;border-radius:20px;background:var(--card);scroll-margin-top:18px}
+.art{padding:22px 26px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 45%,#245549 0%,#103831 70%);color:white}
+.art:before{content:'';position:absolute;inset:0;opacity:.095;z-index:-1;background-image:linear-gradient(90deg,transparent 97%,#91c8b4 97%),linear-gradient(0deg,transparent 97%,#91c8b4 97%);background-size:33px 33px}
+.arthead{color:#d4eadd;font-size:13px}.arthead span:first-child{font:700 17px/1.4 Consolas,monospace;color:var(--accent);overflow-wrap:anywhere;max-width:95%}
+.pair{display:grid;grid-template-columns:1fr 45px 1fr;align-items:center;margin:18px 0;gap:0}.product{text-align:center;min-width:0}.product>span{color:#e3ede4;font-size:14px;font-weight:600}
+.shoe{width:100%;margin:1px auto 7px;max-width:228px}.shoe svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 8px #051e1e33)}.product b{text-transform:capitalize;font-size:21px;letter-spacing:.01em;overflow-wrap:anywhere}
+.vs{margin:auto;background:#31564f;color:#ffde7c;border:1px solid #65847d;display:grid;place-items:center;border-radius:50%;height:38px;width:38px;font-size:25px;line-height:1;font-weight:700}
+.modelnote{font-size:13px;color:#d6e5de;text-align:center;margin:7px 0 0}
+.decision{padding:30px 34px;display:flex;flex-direction:column;justify-content:center}
+h2{font-size:clamp(23px,2.2vw,33px);line-height:1.25;letter-spacing:-.025em}
+.decision h2{margin-top:10px}.context{margin-top:8px;font-size:15px}
+.answers{margin:19px 0 17px;gap:8px}.answers button{padding:8px 14px;border:1px solid #c5d2c9;background:white;min-height:39px;text-transform:capitalize}
+.answers button[aria-pressed=true]{background:#fff1be;border-color:#ae761b}.answers button:hover{border-color:#72562c}
+.dot{display:inline-block;vertical-align:middle;width:13px;height:13px;border:1px solid #102f2c22;background:var(--color);margin:0 8px 2px 0;border-radius:50%}
+#next{background:var(--wash);border-radius:11px;padding:14px 17px;min-height:91px;font-size:15px}#next strong{display:block;margin-bottom:3px}#next span{color:#435852}
+.badge{display:inline-block;font-size:12px;line-height:1.55;padding:3px 10px;border-radius:7px;font-weight:700;white-space:nowrap}.bad{background:#fce3d9;color:#902813}.ok{background:#dff0e3;color:#1d6041}.ask{background:#fef0be;color:#795015}
+.sheet{margin-top:28px;border:1px solid var(--edge);background:var(--card);border-radius:18px;padding:25px 28px 19px}
+.source{font-size:13px;color:var(--muted)}.summaries{margin:20px 0 18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.summaries button{font-size:14px;text-align:left;border:1px solid var(--edge);border-radius:10px;padding:10px 16px 11px;line-height:1.35;font-weight:500;background:white;color:#425950}
+.summaries b{display:block;font-size:29px;font-weight:700;letter-spacing:-.018em;color:var(--ink);font-variant-numeric:tabular-nums}
+.summaries button[aria-pressed=true]{color:var(--ink);background:#ffdd82;border-color:#d7a546}.summaries button:hover{border-color:var(--forest)}.summaries button:disabled{opacity:.75}
+.tablebar{justify-content:flex-start}.tablebar input{height:40px;width:min(245px,44%)}.tablebar .quiet{margin-left:auto}
+.tip,#viewcount,.pager span{font-size:14px;color:var(--muted)}.tip{margin:10px 0}
+.tablewrap{margin-top:13px}table{width:100%;text-align:left;font-size:15px;border-collapse:collapse;table-layout:fixed}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#eef1ea}
+td,th{border-bottom:1px solid #dce2da;padding:11px 10px;overflow-wrap:anywhere}
+th:nth-child(1){width:19%}th:nth-child(2),th:nth-child(3){width:16%}th:nth-child(4){width:16%}
+td:first-child button{font-family:Consolas,monospace;font-size:15px;color:var(--forest);padding:4px 0;text-decoration:underline;text-underline-offset:3px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+td:nth-child(2),td:nth-child(3){text-transform:capitalize}
+td:last-child{color:#435952;font-size:14px}
+tr.active{background:#fff7dc;box-shadow:inset 3px 0 #c8972b}tr:hover{background:#f0f5eb}
+.pager{justify-content:center;margin-top:18px;gap:16px}.pager .line{min-height:36px;padding:5px 12px}.pager:has(#prev:disabled):has(#forward:disabled){display:none}
+#noResults{padding:26px;text-align:center;color:var(--muted)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px}.guide{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:24px 26px 26px}.guide h2{margin:6px 0 14px}.guide p{font-size:15px}.guide .label{font-size:12px}
+blockquote{margin:16px 0 18px;border-left:3px solid var(--forest);background:#eff4ed;padding:14px;font-size:15px;line-height:1.6}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:20px}.prices label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;min-width:0}
+.prices input{width:100%;font-weight:600;font-size:17px}
+#cost{padding:17px 0;font-size:15px;color:var(--muted)}#cost strong{display:block;font-size:36px;font-weight:700;color:var(--ink)}
+footer{padding:34px 3px 55px;font-size:14px;color:var(--muted)}footer p{margin:6px 0 13px}
+dialog{width:min(610px,94vw);max-height:91vh;overflow:auto;border:1px solid var(--edge);background:var(--card);color:var(--ink);border-radius:18px;padding:28px}dialog::backdrop{background:#0b2323a0}
+dialog .actions{margin-top:16px;justify-content:space-between}dialog input,dialog textarea{width:100%}textarea{resize:vertical;white-space:pre;font-family:Consolas,monospace;tab-size:5;min-height:130px}.hint{overflow:auto;background:#edf3eb;padding:10px 14px;border-radius:8px;white-space:pre;font-size:13px;tab-size:8;margin:14px 0}
+#error{font-size:14px;color:var(--red);font-weight:600}.toast{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);min-width:240px;max-width:90%;background:var(--ink);color:white;font-size:14px;padding:10px 16px;text-align:center;border-radius:10px;box-shadow:0 5px 30px #112b2438;z-index:3}
+
+@media(max-width:960px){
+.wrap{width:calc(100% - 42px)}.lead{gap:18px;margin-top:28px}.decision{padding:24px}.art{padding:22px 18px}.pair{grid-template-columns:1fr 33px 1fr}.vs{width:31px;height:31px;font-size:21px}
+.sheet,.guide{padding:20px}.summaries button{padding:11px 10px;min-width:0}.summaries{gap:7px}.lower{gap:15px}.dot{margin-right:5px}.prices{gap:7px}.prices label{font-size:12px}}
+@media(max-width:760px){
+.stage,.lower{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}nav{min-height:60px}.brand{font-size:14px;gap:7px}.brand .slash,.brand span:last-child{display:none}nav .actions{gap:12px}
+.lead{margin:24px 0 17px}.lead>div:last-child{width:100%}.lead button{flex:1}
+h1{font-size:39px}.intro{font-size:15px}.stage,.sheet{border-radius:15px}
+.art{padding:15px 16px}.pair{margin:13px 0 3px}.shoe{max-width:171px;margin:0 auto 3px}.product b{font-size:17px}.product>span{font-size:13px}.modelnote{font-size:12px}.arthead span:first-child{font-size:15px}
+.decision{padding:18px 17px}.decision h2{font-size:25px}.decision .context{margin-top:5px;font-size:14px}.answers{gap:6px;margin:13px 0}.answers button{padding:8px 11px;font-size:14px}.answers button .dot{width:11px;height:11px}
+#next{min-height:0;font-size:14px;padding:12px}
+.sheet{margin-top:15px;padding:16px 13px 11px}.titleline{gap:3px}.titleline .actions{gap:5px;justify-content:space-between}.summaries{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}.summaries button{font-size:12px;padding:7px 8px}.summaries b{font-size:23px}
+.summaries button[data-filter="all"]{grid-column:span 1}.summaries button[data-filter="flag"]{grid-column:span 2}
+.tablebar{gap:6px;justify-content:space-between}.tablebar input{width:100%;font-size:16px}.tablebar .quiet{font-size:13px}.tip,#viewcount{font-size:13px}.tip{margin:4px 0 8px}.source,.quiet{font-size:13px}
+table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid var(--edge);padding:9px 12px;gap:4px 10px}
+td{display:block;border:0;font-size:14px;padding:1px 0}
+td:first-child{grid-column:1;grid-row:1}td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
+td:nth-child(2),td:nth-child(3){grid-row:2}td:last-child{grid-column:1/-1;font-size:13px}
+td[data-caption]:before{display:block;content:attr(data-caption);font-size:11px;text-transform:none;color:var(--muted);line-height:1.45}
+.pager{gap:11px}.pager button{font-size:13px}.guide{padding:17px}.prices input{padding:9px 8px}.lower{margin-top:16px}dialog{padding:18px}dialog .actions{gap:8px}dialog .primary,dialog .line{font-size:13px;padding:9px 12px}textarea{font-size:16px}.hint{font-size:12px;tab-size:5}
+}
+@media(max-width:350px){.wrap{width:calc(100% - 20px)}.language{padding:4px 8px}nav .actions{gap:9px}.brand span:nth-child(2){font-size:13px}
+h1{font-size:33px}.primary,.line{padding:8px 10px}.summaries button{font-size:11px}.pager{gap:7px}.sheet{padding:14px 9px}.pager .line{padding:4px 6px}}
+
+</style>
+</head>
+<body>
+<header>
+ <nav class="wrap" aria-label="Site">
+ <a class="brand" href="https://luckybb668.github.io/freelance-kit/" rel="noreferrer"><span class="symbol">L</span> <span>LANGGE</span><span class="slash">/</span><span data-k="kit">Freelance kit</span></a>
+ <div class="actions"><a href="https://github.com/luckybb668/freelance-kit/tree/main/catalog" rel="noreferrer" target="_blank">GitHub ↗</a><button type="button" class="language" id="lang">简体中文</button></div>
+ </nav>
+</header>
+<main class="wrap">
+ <div class="lead"><div><p class="label" data-k="kicker">CATALOG QA</p><h1 data-k="hero">Which color ships?</h1>
+ <p class="intro" data-k="intro">Compare store colors with photo labels. Check the box before changing the listing.</p></div>
+ <div class="actions"><button id="openInput" class="line" data-k="paste">Paste rows</button><button class="primary" id="export" data-k="export">Export CSV ↓</button></div></div>
+ <section class="stage" aria-label="SKU">
+   <div class="art">
+     <div class="arthead"><span id="variant"></span><span data-k="mock" id="mock"></span></div>
+     <div class="pair">
+       <div class="product"><span data-k="store">Catalog</span><div class="shoe" id="catalogShoe"></div><b id="storeLabel"></b></div>
+       <span class="vs" id="diff" aria-hidden="true">≠</span>
+       <div class="product"><span data-k="photo">Photo label</span><div class="shoe" id="photoShoe"></div><b id="imageLabel"></b></div>
+     </div>
+     <p class="modelnote" data-k="note"></p>
+   </div>
+   <div class="decision">
+      <div id="verdict"></div>
+      <h2 data-k="question">What's in the box?</h2>
+      <p class="context" id="context"></p>
+      <div class="answers" id="answers" role="group" aria-label="Warehouse"></div>
+      <div id="next" aria-live="polite" role="status"></div>
+   </div>
+ </section>
+ <section class="sheet">
+   <div class="titleline"><h2 data-k="review">Review sheet</h2><div class="actions"><span class="source" id="which"></span><button id="reset" data-k="reset" class="quiet"></button></div></div>
+   <div class="summaries" id="counts"></div>
+   <div class="tablebar"><input id="search" type="search" placeholder="Find a SKU" aria-label="Find a SKU" autocomplete="off" maxlength="75"><span id="viewcount" aria-live="polite"></span><button id="exportShown" class="quiet" data-k="visible"></button></div>
+   <p class="tip" data-k="tip"></p>
+   <div class="tablewrap">
+    <table>
+      <thead><tr><th>SKU</th><th data-k="store">Catalog</th><th data-k="photo">Photo label</th><th data-k="result">Check</th><th data-k="action">Next step</th></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+   </div>
+   <p id="noResults" data-k="empty" hidden></p>
+   <div class="pager"><button class="line" id="prev" data-k="back"></button><span id="page"></span><button class="line" id="forward" data-k="more"></button></div>
+ </section>
+ <div class="lower">
+  <section class="guide">
+   <p class="label" data-k="pre"></p>
+   <h2 data-k="promptTitle"></h2><p data-k="promptIntro"></p>
+   <blockquote id="prompt" lang="en"></blockquote>
+   <button class="line" id="copy" data-k="copy"></button>
+  </section>
+  <section class="guide">
+   <p class="label" data-k="demo"></p>
+   <h2 data-k="quoteTitle"></h2>
+   <div class="prices">
+    <label><span data-k="hourly"></span><input id="rate" type="number" min="0" step="1" max="99999" value="60"></label>
+    <label><span data-k="per"></span><input id="minutes" type="number" min="0" step="0.25" max="1000" value="1"></label>
+    <label><span data-k="overhead"></span><input id="fixed" type="number" min="0" step="1" max="99999" value="90"></label>
+   </div>
+   <div id="cost" aria-live="polite"></div>
+   <p class="tip" data-k="priceNote"></p>
+  </section>
+ </div>
+ <footer><strong data-k="privacy"></strong><p data-k="end"></p><a href="https://x.com/LANGGEJUSTIN" rel="noreferrer" target="_blank">@LANGGEJUSTIN ↗</a></footer>
+</main>
+<dialog id="importBox" aria-labelledby="importTitle">
+ <div class="titleline"><h2 id="importTitle" data-k="importTitle"></h2><button id="cancelTop" class="quiet" data-k="cancel"></button></div>
+ <p class="context" data-k="instructions"></p>
+ <div class="hint"><code>sku&#9;catalog_color&#9;photo_label<br>S02-RED&#9;red&#9;blue</code></div>
+ <textarea id="input" autocomplete="off" spellcheck="false" aria-label="Paste TSV or CSV" rows="8" maxlength="180000"></textarea>
+ <p class="tip" data-k="replace"></p>
+ <p id="error" role="alert"></p>
+ <div class="actions"><button id="template" class="line" data-k="template"></button><button id="apply" class="primary" data-k="apply"></button></div>
+</dialog>
+<dialog id="restart" aria-labelledby="restartTitle"><h2 id="restartTitle" data-k="reset"></h2><p class="context" data-k="resetNote"></p><div class="actions"><button class="line" id="stopReset" data-k="cancel"></button><button id="loadSample" class="primary" data-k="confirm"></button></div></dialog>
+<div class="toast" hidden id="notice" role="status" aria-live="polite"></div>
+<script>
+'use strict'
+const inputRows="sku\tcatalog_color\tphoto_label\nS01-BLUE\tblue\tred\nS01-RED\tred\tred\nS01-BLACK\tblack\tblack\nS02-BLUE\tblue\tblue\nS02-RED\tred\tblue\nS02-BLACK\tblack\tblack\nS03-BLUE\tblue\tblue\nS03-RED\tred\tred\nS03-BLACK\tblack\tred\nS04-BLUE\tblue\tblue\nS04-RED\tred\tred\nS04-BLACK\tblack\tblack\nS05-BLUE\tblue\tblack\nS05-RED\tred\tred\nS05-BLACK\tblack\tblack\nS06-BLUE\tblue\tblue\nS06-RED\tred\tunknown\nS06-BLACK\tblack\tblack\nS07-BLUE\tblue\tblue\nS07-RED\tred\tred\nS07-BLACK\tblack\tunknown\nS08-BLUE\tblue\tblue\nS08-RED\tred\tred\nS08-BLACK\tblack\tblack\nS09-BLUE\tblue\tblue\nS09-RED\tred\tred\nS09-BLACK\tblack\tblack\nS10-BLUE\tblue\tblue\nS10-RED\tred\tred\nS10-BLACK\tblack\tblack";
+const shade={red:'#cf493b',blue:'#2e6dd4',black:'#242a33',unknown:'#83928f'};
+const palette=['red','blue','black'];
+let lang=0;
+const t=k=>vocab[k][lang];
+function parseRows(value) {
+ const lines=value.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+ const used=new Set(),list=[];
+ let separator='';
+ for(let n=0;n<lines.length;n++) {
+   const raw=lines[n];
+   if(!raw.trim())continue;
+   const fail=k=>{throw new Error((lang?'第 '+(n+1)+' 行 · ':'Row '+(n+1)+' · ')+t(k))};
+   if(!separator)separator=raw.includes('\t')?'\t':',';
+   const parts=raw.split(separator).map(v=>v.trim().replace(/^"([^"]*)"$/,'$1').trim());
+   if(parts.length!==3)fail('columns');
+   if(!list.length&&parts.join(',').toLowerCase()==='sku,catalog_color,photo_label')continue;
+   const sku=parts[0],a=parts[1].toLowerCase(),b=parts[2].toLowerCase();
+   if(!/^[\p{L}\p{N}][\p{L}\p{N} _./-]{0,63}$/u.test(sku))fail('skufail');
+   if(used.has(sku.toLowerCase()))fail('duplicate');
+   if(![a,b].every(c=>['','unknown',...palette].includes(c)))fail('colorfail');
+   used.add(sku.toLowerCase());
+   list.push({sku,a,b,stock:''});
+   if(list.length>1000)throw new Error(t('limit'));
+ }
+ if(!list.length)throw new Error(t('required'));
+ return list;
+}
+function status(row){
+ if(!palette.includes(row.a)||!palette.includes(row.b))return 'ask';
+ return row.a===row.b?'ok':'bad';
+}
+function advice(row){
+ const s=status(row);
+ if(!row.stock)return {ask:'check',bad:'hold',ok:'confirmed'}[s];
+ if(s==='ask')return 'manual';
+ if(row.stock===row.a)return s==='ok'?'confirmed':'replacePhoto';
+ if(row.stock===row.b)return 'trace';
+ return 'escalate';
+}
+function textForStep(k){return {replacePhoto:'photoInfo',confirmed:'confirmedInfo',hold:'holdInfo',check:'checkInfo',manual:'manualInfo',trace:'traceInfo',escalate:'escalateInfo'}[k]}
+function flagged(r){return status(r)!=='ok'||advice(r)==='escalate'}
+function countRows(data){
+ const counts={all:data.length,flag:0,bad:0,ask:0,ok:0};
+ for(const row of data){
+    const s=status(row);
+    counts[s]++;
+    if(flagged(row))counts.flag++;
+ }
+ return counts;
+}
+function rowsFor(data,group,q){
+ const key=q.trim().toLowerCase();
+ return data.filter(r=>(group==='all'||group===status(r)||(group==='flag'&&flagged(r)))&&r.sku.toLowerCase().includes(key));
+}
+function exportSheet(data){
+ const csvCell=x=>'"'+String(x).replace(/"/g,'""')+'"';
+ const lines=['sku,catalog_color,photo_label,check_result,warehouse_color,next_step'];
+ for(const item of data) {
+    const s={bad:'MISMATCH',ask:'REVIEW',ok:'MATCH'}[status(item)];
+    lines.push([item.sku,item.a,item.b,s,item.stock,vocab[advice(item)][0]].map(csvCell).join(','));
+ }
+ return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function money(size,rate,minutes,fixed){
+ const duration=size*minutes+fixed;
+ return {duration,usd:rate*duration/60};
+}
+function swatch(c){
+ const color=shade[c]||shade.unknown;
+ return '<svg viewBox="0 0 260 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-7 130 80)"><rect x="57" y="19" width="146" height="120" rx="14" fill="#f5efdb"/><rect x="65" y="27" width="130" height="87" rx="9" fill="'+color+'"/><circle cx="77" cy="126" r="5" fill="#103731"/><path d="M95 126H177" stroke="#8d9c91" stroke-width="4" stroke-linecap="round"/>'+(!palette.includes(c)?'<text x="130" y="92" font-weight="700" text-anchor="middle" font-family="Arial" font-size="62" fill="#fffbe9">?</text>':'')+'</g></svg>';
+}
+function shoe(c){
+ const tone=shade[c]||shade.unknown;
+ return '<svg viewBox="0 0 260 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+
+ '<ellipse cx="132" cy="135" rx="102" ry="8" fill="#072920" opacity="0.55"/>'+
+ '<g transform="rotate(-5 132 85)" stroke="#102d30" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">'+
+ '<path d="M23 100 29 35Q29 24 43 27L76 34Q93 35 106 20L116 19 126 49 174 86Q188 92 205 96Q230 99 235 112L232 123 23 118Z" fill="'+tone+'"/>'+
+ '<path d="M43 31Q85 54 106 25L110 40Q79 66 34 44L29 43 29 34Z" fill="#faf0d7"/>'+
+ '<path d="M26 74Q41 78 53 92L60 113H24Z" fill="#fff5e0"/>'+
+ '<path d="M39 83 100 84Q118 62 135 69L182 94Q156 91 143 103L105 112 59 112Q52 96 39 83Z" fill="#f7efd9"/>'+
+ '<path d="M45 71 62 108 108 113 126 97 99 90 77 98 65 82Z" fill="'+tone+'"/>'+
+ '<path d="M111 28 147 51 178 85 166 92 115 68 101 47Z" fill="#faf0d7"/>'+
+ '<path d="M93 49 116 34 177 79 167 96 111 68Z" fill="'+tone+'"/>'+
+ '<path d="M186 92Q204 100 216 101 238 106 235 117L157 115Q166 95 186 92Z" fill="#fff8e7"/>'+
+ '<path d="M21 111Q22 106 32 107L146 112Q222 116 232 108L239 114 237 127Q229 137 132 133L23 127Q18 126 21 111Z" fill="#f7f0dc"/>'+
+ '<path d="M23 121Q169 132 234 122" fill="none" stroke-width="2"/>'+
+ '<g stroke="#fff4dd" stroke-width="5"><path d="M113 51 125 43M125 61 137 52M138 70 149 62M150 80 162 72"/></g>'+
+ '<g fill="#ffdc81"><circle cx="49" cy="58" r="3.8"/><circle cx="63" cy="61" r="3.8"/></g>'+
+ '</g>'+(!palette.includes(c)?'<circle cx="130" cy="83" r="25" fill="#ffd66b" stroke="#132f31" stroke-width="3"/><text x="130" y="96" text-anchor="middle" font-family="Arial" font-weight="700" font-size="36" fill="#14322e">?</text>':'')+'</svg>'
+}
+
+const vocab = {
+kit:['Freelance kit','接单工具箱'],
+kicker:['CATALOG QA','商品目录检查'],
+hero:['Which color ships?','仓库会发哪双鞋？'],
+customHero:['Which color ships?','仓库发的是什么颜色？'],
+intro:['Compare catalog colors with photo labels. Check the box before changing the listing.','对比目录颜色与照片标签。修改商品页之前，先核实仓库发什么颜色。'],
+paste:['Paste rows','粘贴数据'],
+export:['Export CSV ↓','导出 CSV ↓'],
+store:['Catalog','目录颜色'],photo:['Photo label','照片标签'],
+mock:['Sample illustration','样本示意图'],customArt:['Color labels','颜色标签'],
+note:['Fictional data. The shoes illustrate the labels.','虚构样本。鞋子插图按标签绘制。'],
+customNote:['Illustrations reflect your labels. No images are analyzed here.','插图根据标签绘制。工具不分析原图。'],
+question:["What's in the box?",'仓库实际发什么颜色？'],
+context:['Use the warehouse pick label or an approved inventory record.','根据仓库拣货标签或已核实的库存记录选择。'],
+try:['Select a warehouse color to see what to check next.','选一种仓库实物颜色，看看接下来该查哪里。'],
+review:['Review sheet','检查清单'],reset:['Reset sample','重置样本'],
+sample:['Fictional sample','虚构样本'],pasted:['Your pasted data','你粘贴的数据'],
+visible:['Export filtered rows ↓','导出筛选结果 ↓'],
+tip:['Select a SKU to inspect it. Warehouse notes update the next step and leave the label comparison unchanged.','点货号查看详情。仓库记录会更新处理建议，原来的标签比对结果会保留。'],
+empty:['No matching rows. Switch filters or clear the search.','没有匹配的行。请切换筛选条件或清空搜索。'],
+back:['← Previous','← 上一页'],more:['Next →','下一页 →'],
+search:['Find a SKU','搜索货号'],result:['Check','结果'],action:['Next step','下一步'],
+all:['All SKUs','全部货号'],flag:['Needs attention','需要关注'],bad:['Mismatch','不一致'],ask:['Review','待复核'],ok:['Match','一致'],
+red:['Red','红色'],black:['Black','黑色'],blue:['Blue','蓝色'],unknown:['Unknown','不确定'],
+missing:['Missing','空缺'],unverified:['Not checked','尚未核实'],other:['Other color','其他颜色'],
+hold:['Hold for verification','先暂停，等待核实'],holdInfo:['Check the pick label and the assigned photo. The two labels alone cannot tell you which one is wrong.','核对拣货标签和图片归属。只看两个标签无法判断哪一个有误。'],
+check:['Check the source','查看原始资料'],checkInfo:['A label is missing or unclear. Inspect the original photo and the inventory record before deciding.','标签缺失或无法确定。先检查原始照片和库存记录，再决定下一步。'],
+confirmed:['Spot-check before release','发布前再抽查'],confirmedInfo:['The labels agree. Verify the photo, selected option and cart SKU on a test storefront.','标签一致。在测试店面再核对照片、选中的规格和购物车货号。'],
+replacePhoto:['Check the assigned photo','检查图片归属'],photoInfo:['The box agrees with the catalog. Check the selected photo and its label. If the image is wrong, request the approved replacement.','实物颜色与目录一致。核对照片和照片标签。如果图片确实错了，请负责人提供正确的图。'],
+trace:['Trace the SKU mapping','核对货号映射'],traceInfo:['The box agrees with the photo label. Verify how the sellable variant maps to the warehouse item before editing the title.','实物颜色与照片标签一致。改标题前，先核对可售规格与仓库货号的对应关系。'],
+escalate:['Hold for the owner','暂停并交给负责人'],escalateInfo:['The box contradicts both labels. Ask the owner to verify the SKU, the warehouse item and the assigned photo together.','实物与两个标签都不一致。请负责人同时核查货号、仓库实物和图片归属。'],
+manual:['Recheck the missing label','复核不明的标签'],manualInfo:['Keep the warehouse note. Review the missing or uncertain label against the original evidence.','保留这条仓库核实结果。根据原始证据检查空缺或不明确的标签。'],
+pre:['BEFORE THE CHECK','检查前'],
+promptTitle:['Get a photo label','获取照片标签'],
+promptIntro:['Give a vision model one approved photo. Hide the file name, SKU and title. Use this prompt for the sample palette.','用视觉模型查看一张获准使用的图片。隐藏文件名、货号和标题。下面的英文提示词适用于样本中的三种颜色。'],
+copy:['Copy English prompt','复制英文提示词'],
+copied:['Prompt copied.','提示词已复制。'],selected:['Text selected. Use Copy on your device.','已选中文本，请使用设备的复制功能。'],
+demo:['PRICING EXAMPLE','报价试算'],
+quoteTitle:['Estimate the review fee','估算检查报价'],
+hourly:['USD per hour','美元 / 小时'],per:['Minutes per SKU','每个货号用时（分）'],overhead:['Other minutes','其他用时（分）'],
+priceNote:['The example adds 20 minutes for setup, 30 for spot checks and 40 for exceptions and handoff. Adjust these estimates to fit the job.','示例另计准备 20 分钟、抽查 30 分钟、处理异常及交接 40 分钟。可按情况调整。'],
+costError:['Use whole dollars and whole extra minutes from 0 to 99,999. Set minutes per SKU in quarter-minute steps from 0 to 1,000.','时薪和其他用时填写 0 至 99,999 的整数。每个货号填写 0 至 1,000 分钟，最小步长 0.25 分钟。'],
+privacy:['Calculations stay in this tab. No uploads or account required.','计算只在本页进行，不上传、不需要账号。'],
+end:['Use only approved, non-sensitive product data. Export the CSV before closing or reloading. This tool compares supplied labels and makes no changes to a store.','只使用获准处理且不含敏感信息的商品数据。请在关闭或刷新前导出 CSV。此工具比较已有标签，不会修改店铺。'],
+importTitle:['Paste three columns','粘贴三列数据'],cancel:['Cancel','取消'],
+instructions:['Copy up to 1,000 rows from a spreadsheet. Separate columns with tabs or commas. Use a unique SKU and the colors red, blue, black or unknown. Empty colors go to review. The header below is optional.','从表格复制最多 1,000 行。用制表符或逗号分列。货号须唯一，颜色使用 red、blue、black 或 unknown。颜色留空会标为待复核。可带以下表头。'],
+replace:['Applying replaces the current rows and warehouse notes. Export first to keep them.','应用后将替换当前数据和仓库记录。如需保留请先导出。'],
+template:['Sample TSV ↓','下载示例 TSV ↓'],apply:['Use these rows','使用这些行'],
+resetNote:['Restore the 30 sample rows and the example price. Your pasted rows and warehouse notes will be cleared. Export first to keep them.','恢复 30 行样本和示例价格，同时清空粘贴数据和仓库记录。如需保留请先导出。'],
+confirm:['Restore sample','恢复样本'],required:['Paste at least one row of data.','请至少粘贴一行数据。'],
+limit:['Use at most 1,000 product rows.','最多支持 1,000 行商品。'],
+columns:['Use exactly 3 columns, separated by tabs or commas.','请用制表符或逗号分出 3 列。'],
+skufail:['Use a SKU of 1–64 letters, digits, spaces, periods, slashes, dashes or underscores. Start with a letter or digit.','货号为 1 到 64 个字母、数字、空格、点、斜线、短横线或下划线，以字母或数字开头。'],
+duplicate:['This SKU already appears in another row.','此货号已在其他行出现。'],
+colorfail:['Use red, blue, black, unknown or an empty cell.','颜色请使用 red、blue、black、unknown 或留空。'],
+}
+const englishPrompt='Name the main product and its dominant color. Use only red, blue, black or unknown. Ignore packaging, text and hangtags. If there are multiple products, mixed colors or poor lighting, return unknown and explain why in one sentence.'
+
+const $=id=>document.getElementById(id);
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const chip=k=>'<span class="badge '+k+'">'+t(k)+'</span>';
+const dot=c=>'<span class="dot" aria-hidden="true" style="--color:'+(shade[c]||shade.unknown)+'"></span>';
+const pageSize=10;
+let data=parseRows(inputRows),sample=true,focusRow=data.find(r=>r.sku==='S02-RED'),group='flag',page=0,timer;
+const selectedRows=()=>rowsFor(data,group,$('search').value);
+function toast(text){
+  $('notice').hidden=false;$('notice').textContent=text;
+  clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2850);
+}
+function showItem(){
+ const r=focusRow,k=status(r),ad=advice(r);
+ $('variant').textContent=r.sku;
+ $('mock').textContent=t(sample?'mock':'customArt');
+ const art=sample?shoe:swatch;
+ $('catalogShoe').innerHTML=art(r.a);$('photoShoe').innerHTML=art(r.b);
+ document.querySelector('h1').textContent=t(sample?'hero':'customHero');
+ $('storeLabel').textContent=t(r.a||'missing');
+ $('imageLabel').textContent=t(r.b||'missing');
+ $('diff').textContent=k==='ok'?'=':k==='bad'?'≠':'?';
+ document.querySelector('.modelnote').textContent=t(sample?'note':'customNote');
+ $('verdict').innerHTML=chip(k);
+ $('context').textContent=t(sample?'try':'context');
+ $('answers').setAttribute('aria-label',t('question'));
+ const choices=[...new Set([r.a,r.b,...palette].filter(c=>palette.includes(c))),''];
+ $('answers').innerHTML=choices.map(c=>'<button type="button" aria-pressed="'+(r.stock===c)+'" data-choice="'+c+'">'+(c?dot(c):'')+t(c||'unverified')+'</button>').join('');
+ $('next').innerHTML='<strong>'+t(ad)+'</strong><span>'+t(textForStep(ad))+'</span>';
+}
+function drawSheet(){
+ const counts=countRows(data),visible=selectedRows(),qty=visible.length,total=Math.max(1,Math.ceil(qty/pageSize));
+ page=Math.max(0,Math.min(page,total-1));
+ $('which').textContent=t(sample?'sample':'pasted');
+ $('counts').innerHTML=Object.keys(counts).map(k=>'<button data-filter="'+k+'" aria-pressed="'+(group===k)+'"><b>'+counts[k]+'</b>'+t(k)+'</button>').join('');
+ $('viewcount').textContent=lang?'筛选出 '+qty+' / '+data.length+' 行':qty+' of '+data.length+' rows';
+ $('body').innerHTML=visible.slice(page*pageSize,page*pageSize+pageSize).map(r=>
+   '<tr class="'+(r===focusRow?'active':'')+'"><td><button data-open="'+data.indexOf(r)+'" aria-pressed="'+(r===focusRow)+'">'+safe(r.sku)+'</button></td>'+
+   '<td data-caption="'+t('store')+'">'+dot(r.a)+t(r.a||'missing')+'</td>'+
+   '<td data-caption="'+t('photo')+'">'+dot(r.b)+t(r.b||'missing')+'</td><td>'+chip(status(r))+'</td>'+
+   '<td>'+(r.stock?'<strong>'+t(r.stock)+'</strong> · ':'')+t(advice(r))+'</td></tr>').join('');
+ $('noResults').hidden=qty>0;
+ $('page').textContent=(page+1)+' / '+total;
+ $('prev').disabled=page===0;$('forward').disabled=page+1>=total;$('exportShown').disabled=!qty;
+}
+function pricing(){
+ const nums=['rate','minutes','fixed'].map(id=>$(id));
+ if(nums.some(v=>!v.value.trim()||!v.validity.valid||!Number.isFinite(v.valueAsNumber))) {
+   $('cost').textContent=t('costError');return;
+ }
+ const bill=money(data.length,...nums.map(v=>v.valueAsNumber));
+ const usd=bill.usd.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(bill.usd)?0:2});
+ $('cost').innerHTML='<strong>'+usd+'</strong>'+data.length+(lang?' 个规格 · 预计 ':' SKUs · ')+bill.duration+(lang?' 分钟 · 未扣成本':' min · before expenses');
+}
+function draw(){
+ document.documentElement.lang=lang?'zh-CN':'en';document.title=lang?'商品颜色检查 · Langge':'Catalog color check · Langge';
+ document.querySelectorAll('[data-k]').forEach(n=>n.textContent=t(n.dataset.k));
+ $('lang').textContent=lang?'English':'简体中文';
+ $('search').placeholder=t('search');$('search').setAttribute('aria-label',t('search'));$('input').setAttribute('aria-label',t('paste'));
+ $('prompt').textContent=englishPrompt;
+ showItem();drawSheet();pricing();
+}
+function changeData(newData,isSample){
+ data=newData;sample=isSample;
+ group=data.some(r=>status(r)!=='ok')?'flag':'all';
+ focusRow=(isSample&&data.find(r=>r.sku==='S02-RED'))||data.find(r=>status(r)!=='ok')||data[0];
+ page=0;$('search').value='';draw();document.querySelector('.stage').scrollIntoView({block:'start'});
+}
+function saveFile(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function refocus(key,value){
+ const el=document.querySelector('button[data-'+key+'="'+value+'"]');if(el)el.focus({preventScroll:true});
+}
+$('counts').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-filter]');if(!b)return;
+ group=b.dataset.filter;page=0;selectVisible();drawSheet();refocus('filter',group);
+});
+function selectVisible(){
+ const shown=selectedRows().slice(page*pageSize,page*pageSize+pageSize);
+ if(shown.length&&!shown.includes(focusRow)){focusRow=shown[0];showItem()}
+}
+$('search').addEventListener('input',()=>{page=0;selectVisible();drawSheet()});
+$('body').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-open]');if(!b)return;
+ focusRow=data[Number(b.dataset.open)];showItem();drawSheet();
+ document.querySelector('.stage').scrollIntoView({block:'start'});refocus('choice',focusRow.stock);
+});
+$('answers').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-choice]');if(!b)return;
+ focusRow.stock=b.dataset.choice;showItem();drawSheet();refocus('choice',focusRow.stock);
+});
+function step(n){page+=n;selectVisible();drawSheet();document.querySelector('.tablebar').scrollIntoView({block:'start'})}
+$('prev').onclick=()=>step(-1);
+$('forward').onclick=()=>step(1);
+$('lang').onclick=()=>{lang=lang?0:1;draw()};
+$('reset').onclick=()=>$('restart').showModal();
+$('stopReset').onclick=()=>$('restart').close();
+$('loadSample').onclick=()=>{
+  $('restart').close();$('input').value='';$('rate').value='60';$('minutes').value='1';$('fixed').value='90';
+  changeData(parseRows(inputRows),true);
+};
+$('openInput').onclick=()=>{$('error').textContent='';$('importBox').showModal();$('input').focus()};
+$('cancelTop').onclick=()=>$('importBox').close();
+$('importBox').addEventListener('close',()=>{$('input').value='';$('error').textContent=''});
+$('template').onclick=()=>saveFile('catalog-sample.tsv','\uFEFF'+inputRows+'\r\n','text/tab-separated-values');
+$('apply').onclick=()=>{
+ let next;
+ try{next=parseRows($('input').value)}catch(err){$('error').textContent=err.message;return}
+ $('importBox').close();changeData(next,false);
+};
+$('export').onclick=()=>saveFile('catalog-check.csv',exportSheet(data),'text/csv');
+$('exportShown').onclick=()=>{const filtered=selectedRows();if(filtered.length)saveFile('catalog-filtered.csv',exportSheet(filtered),'text/csv')};
+for(const field of ['rate','minutes','fixed'])$(field).addEventListener('input',pricing);
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(englishPrompt);toast(t('copied'))}
+ catch(e){const sel=window.getSelection(),rng=document.createRange();rng.selectNodeContents($('prompt'));sel.removeAllRanges();sel.addRange(rng);toast(t('selected'))}
+};
+draw();
+
+</script>
+</body></html>
